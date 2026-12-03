@@ -1,0 +1,45 @@
+/* ByCafe public pages — nav and interaction polish */
+.navbar { gap:20px; }
+.nav-links { display:flex; align-items:center; justify-content:center; gap:clamp(16px,2.2vw,30px); }
+.nav-links a { position:relative; padding:11px 1px; font-weight:700; letter-spacing:-.1px; }
+.nav-links a::after { content:""; position:absolute; left:0; right:100%; bottom:4px; height:2px; border-radius:4px; background:#b9d34f; transition:right .22s ease; }
+.nav-links a:hover::after,.nav-links a.active::after { right:0; }
+.nav-links a.active { color:#174c3b; }
+.btn-login { display:inline-flex; align-items:center; justify-content:center; gap:9px; padding:12px 20px; border-radius:12px; box-shadow:0 7px 18px rgba(18,56,44,.12); white-space:nowrap; }
+.btn-login:hover { transform:translateY(-2px); box-shadow:0 11px 22px rgba(18,56,44,.16); }
+.navbar .logo { flex-shrink:0; }
+@media(max-width:860px) {
+  .navbar { min-height:76px; height:auto; flex-wrap:wrap; justify-content:space-between; padding:12px 0; row-gap:9px; }
+  .nav-links { order:3; width:100%; justify-content:flex-start; gap:22px; overflow-x:auto; padding:0 0 3px; }
+  .nav-links li { flex:0 0 auto; }
+  .btn-login { margin-left:auto; }
+}
+@media(max-width:480px) {
+  .container { padding-left:18px; padding-right:18px; }
+  .navbar { gap:8px; }
+  .nav-links { gap:18px; }
+  .nav-links a { font-size:12px; }
+  .btn-login { padding:10px 13px; font-size:12px; }
+}
+.by-pressed { transform:scale(.98) !important; }
+.muncul,.motion-reveal { opacity:0; transform:translateY(16px); transition:opacity .55s ease,transform .55s cubic-bezier(.2,.8,.2,1); transition-delay:var(--motion-delay,0ms); }
+.muncul.terlihat,.motion-reveal.terlihat { opacity:1; transform:translateY(0); }
+@media(prefers-reduced-motion:reduce) { .muncul,.motion-reveal { opacity:1; transform:none; transition:none; } }
+
+#tentang,#kontak { scroll-margin-top: 112px; }
+
+
+/* Landing navigation: only Home and Menu, with a stable brand/logo layout. */
+.navbar .logo { flex: 0 0 auto; min-width: max-content; white-space: nowrap; }
+.navbar .nav-links { flex: 0 1 auto; min-width: 0; }
+.navbar .btn-login { flex: 0 0 auto; }
+@media (max-width: 860px) {
+  .navbar { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 14px; }
+  .navbar .logo { grid-column: 1; grid-row: 1; }
+  .navbar .btn-login { grid-column: 2; grid-row: 1; margin-left: 0; }
+  .navbar .nav-links { grid-column: 1 / -1; grid-row: 2; order: initial; width: 100%; justify-content: flex-start; gap: 24px; padding: 8px 0 2px; }
+}
+@media (max-width: 480px) {
+  .navbar .logo, .footer-logo { font-size: 19px; }
+  .navbar .nav-links { gap: 22px; }
+}

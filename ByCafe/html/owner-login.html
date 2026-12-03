@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071a14">
+  <title>ByCafe | Login</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/bycafe-login.css">
+  <link rel="stylesheet" href="../css/bycafe-login-unified.css">
+</head>
+<body class="bc-login">
+  <canvas class="bc-dust" id="bcDust" aria-hidden="true"></canvas>
+  <main class="bc-scene" id="bcScene">
+    <a class="bc-brand" href="home.html" aria-label="ByCafe Home">
+      <span class="bc-brand-mark"><i data-lucide="coffee"></i></span>
+      <span>ByCafe</span>
+    </a>
+
+    <section class="bc-visual" aria-label="Lampu meja interaktif">
+      <div class="bc-lamp-wrap" id="lampWrap">
+        <div class="bc-cone" aria-hidden="true"></div>
+        <svg class="bc-lamp" viewBox="0 0 360 600" aria-hidden="true">
+          <defs>
+            <linearGradient id="shadeG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2d3438"/><stop offset=".55" stop-color="#15191b"/><stop offset="1" stop-color="#090b0c"/></linearGradient>
+            <linearGradient id="armG" x1="0" x2="1"><stop offset="0" stop-color="#2d353a"/><stop offset="1" stop-color="#101315"/></linearGradient>
+            <radialGradient id="haloG"><stop offset="0" style="stop-color:#fffef2;stop-opacity:.95"/><stop offset=".25" style="stop-color:rgb(var(--rgb));stop-opacity:.7"/><stop offset="1" style="stop-color:rgb(var(--rgb));stop-opacity:0"/></radialGradient>
+          </defs>
+          <ellipse cx="170" cy="584" rx="84" ry="10" fill="#050707" opacity=".55"/>
+          <path d="M96 574 Q96 556 170 554 Q244 556 244 574 Q244 586 170 588 Q96 586 96 574Z" fill="#14181a" stroke="#2a3136" stroke-width="1.5"/>
+          <ellipse cx="170" cy="556" rx="40" ry="6" fill="#0e1112" stroke="#c8993f" stroke-width="1.5"/>
+          <line x1="170" y1="552" x2="124" y2="326" stroke="url(#armG)" stroke-width="9" stroke-linecap="round"/>
+          <line x1="124" y1="324" x2="150" y2="206" stroke="url(#armG)" stroke-width="7" stroke-linecap="round"/>
+          <circle cx="124" cy="324" r="9" fill="#0f1213" stroke="#c8993f" stroke-width="3"/>
+          <g transform="translate(150 190) rotate(-28)">
+            <path d="M-78 34 C-78 -28 -42 -64 0 -64 C42 -64 78 -28 78 34 Z" fill="url(#shadeG)"/>
+            <path d="M-62 -8 C-60 -34 -32 -54 -8 -58" fill="none" stroke="rgba(255,255,255,.13)" stroke-width="3" stroke-linecap="round"/>
+            <rect x="-6" y="-73" width="12" height="11" rx="3" fill="#1b2023"/>
+            <ellipse class="core" cx="0" cy="34" rx="78" ry="14"/>
+            <ellipse class="rim-glow" cx="0" cy="34" rx="82" ry="18" fill="none" style="stroke:rgb(var(--rgb));stroke-width:8"/>
+            <ellipse cx="0" cy="34" rx="78" ry="14" fill="none" stroke="#c8993f" stroke-width="3"/>
+            <circle class="halo" cx="0" cy="34" r="46" fill="url(#haloG)"/>
+            <circle class="bulb" cx="0" cy="34" r="11"/>
+          </g>
+          <g id="cord">
+            <line id="cordLine" x1="172" y1="231" x2="172" y2="341" stroke="#c8993f" stroke-width="2"/>
+            <g id="cordKnob"><circle class="knob" cx="172" cy="347" r="8"/><circle cx="172" cy="347" r="8" fill="none" stroke="rgba(255,255,255,.28)"/></g>
+          </g>
+        </svg>
+        <button type="button" class="bc-cord-hit" id="lampCord" aria-label="Tarik tali lampu untuk menyalakan, mengganti warna, atau mematikan cahaya"></button>
+        <div class="bc-hint" aria-live="polite"><i data-lucide="arrow-down"></i><span id="lampHint">Tarik untuk menyalakan</span></div>
+      </div>
+    </section>
+
+    <section class="bc-form-area">
+      <div class="bc-form-card" id="bcCard">
+        <div class="bc-card-top">
+          <div class="bc-card-label"><i data-lucide="coffee"></i><span>BY CAFE · ACCOUNT</span></div>
+          <span class="bc-card-dot"></span>
+        </div>
+        <div class="bc-form-heading">
+          <h1>Selamat datang</h1>
+          <p>Masuk menggunakan akun yang telah terdaftar.</p>
+        </div>
+        <form id="ownerLoginForm" onsubmit="prosesLoginOwner(event)" autocomplete="off" data-remember-key="bycafe_remember_owner">
+          <div class="bc-field">
+            <label for="ownerUsername">Username</label>
+            <div class="bc-input-wrap"><i data-lucide="user-round"></i>
+              <input type="text" id="ownerUsername" placeholder="Masukkan username" required autocomplete="username">
+            </div>
+          </div>
+          <div class="bc-field">
+            <label for="ownerPassword">Password</label>
+            <div class="bc-input-wrap"><i data-lucide="lock-keyhole"></i>
+              <input type="password" id="ownerPassword" placeholder="Masukkan password" required autocomplete="current-password">
+              <button type="button" class="bc-toggle-pass" id="ownerEyeToggle" onclick="toggleOwnerPassword()" aria-label="Tampilkan password"><i data-lucide="eye"></i></button>
+            </div>
+          </div>
+          <div class="bc-row">
+            <label class="bc-check"><input type="checkbox" id="bcRemember"><i></i><span>Ingat username</span></label>
+            <button type="button" class="bc-forgot" id="bcForgot">Lupa password?</button>
+          </div>
+          <div class="bc-forgot-note" id="bcForgotNote">Untuk mengatur ulang password, hubungi owner ByCafe.</div>
+          <button type="submit" class="bc-submit" id="btnOwnerSubmit"><span>Masuk</span><i data-lucide="arrow-right"></i></button>
+        </form>
+        <div class="bc-error" id="ownerLoginError" role="alert">Username atau password tidak sesuai.</div>
+        <div class="bc-form-footer"><a href="home.html"><i data-lucide="arrow-left"></i><span>Kembali ke Beranda</span></a></div>
+        <div class="bc-security"><i data-lucide="shield-check"></i><span>Gunakan perangkat tepercaya dan jangan bagikan password kepada orang lain.</span></div>
+      </div>
+      <p class="bc-copyright">© 2026 ByCafe · A cozy place for good moments</p>
+    </section>
+  </main>
+  <script src="../js/interactions.js"></script>
+  <script src="../js/lucide.min.js"></script>
+  <script src="../js/bycafe-login.js"></script>
+  
+<script>
+  if (window.lucide) lucide.createIcons({attrs:{'stroke-width':2,'class':'lucide-icon'}});
+  function updateEye(inputId, button) {
+    const input = document.getElementById(inputId);
+    const reveal = input.type === 'password';
+    input.type = reveal ? 'text' : 'password';
+    button.innerHTML = `<i data-lucide="${reveal ? 'eye-off' : 'eye'}"></i>`;
+    if (window.lucide) lucide.createIcons({attrs:{'stroke-width':2,'class':'lucide-icon'}});
+    button.setAttribute('aria-label', reveal ? 'Sembunyikan password' : 'Tampilkan password');
+  }
+
+  function toggleOwnerPassword(){updateEye('ownerPassword',document.getElementById('ownerEyeToggle'));}
+  let failOwnerAttempts = 0, ownerLockoutUntil = 0;
+  function prosesLoginOwner(e) {
+    e.preventDefault();
+    const now=Date.now(), errorEl=document.getElementById('ownerLoginError');
+    if(now<ownerLockoutUntil){errorEl.textContent=`Akses dikunci sementara. Silakan tunggu ${Math.ceil((ownerLockoutUntil-now)/1000)} detik lagi.`;errorEl.classList.add('show');return;}
+    const username=document.getElementById('ownerUsername').value.trim().toLowerCase();
+    const password=document.getElementById('ownerPassword').value.trim();
+    const validOwners=['owner','admin'], validPass='bycafe123';
+    if(validOwners.includes(username)&&password===validPass){
+      failOwnerAttempts=0;
+      const ownerData={role:'owner',nama:'Dimas Setiawan',roleLabel:'Owner & Founder ByCafe',id:'OW-001',avatar:'D'};
+      const sessionToken='bycafe_token_'+Math.random().toString(36).substring(2)+Date.now();
+      localStorage.setItem('bycafe_user',JSON.stringify(ownerData));
+      localStorage.setItem('bycafe_staff',JSON.stringify(ownerData));
+      localStorage.setItem('bycafe_owner_token',sessionToken);
+      if(typeof tampilkanToast==='function')tampilkanToast('Berhasil masuk. Membuka ruang kerja...','sukses');
+      document.getElementById('btnOwnerSubmit').disabled=true;
+      setTimeout(()=>window.location.href='dashboard.html',500);
+    } else {
+      failOwnerAttempts++;
+      errorEl.textContent=failOwnerAttempts>=3?'Terlalu banyak percobaan gagal. Akses dibekukan sementara selama 60 detik.':`Username atau password salah. (Percobaan ke-${failOwnerAttempts} dari 3)`;
+      if(failOwnerAttempts>=3)ownerLockoutUntil=Date.now()+60000;
+      errorEl.classList.add('show');
+    }
+  }
+
+</script>
+</body>
+</html>

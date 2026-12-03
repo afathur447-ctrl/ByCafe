@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ByCafe - Singgah Sejenak, Nikmati Ceritanya</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        /* Desain Tambahan Landing Page Modern */
+        .hero-stats-mini {
+            display: flex;
+            gap: 25px;
+            margin-top: 28px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(23, 76, 59, 0.12);
+        }
+
+        .stat-mini-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stat-mini-val {
+            font-family: 'Outfit', sans-serif;
+            font-size: 20px;
+            font-weight: 800;
+            color: #12382c;
+            line-height: 1.2;
+        }
+
+        .stat-mini-label {
+            font-size: 22px;
+            color: #586960;
+            margin-top: 2px;
+        }
+
+        .hero-btn-group {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .btn-sekunder {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 16px 29px;
+            background: #ffffff;
+            color: #174c3b;
+            border: 1.5px solid #174c3b;
+            border-radius: 14px;
+            font-size: 17,5px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .btn-sekunder:hover {
+            background: #eef3eb;
+            transform: translateY(-2px);
+        }
+
+        /* 4 Pilar Fitur */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin: 44px 0 54px;
+        }
+
+        .feature-box {
+            background: #ffffff;
+            border: 1px solid #e6e3dc;
+            border-radius: 18px;
+            padding: 22px 18px;
+            box-shadow: 0 4px 16px rgba(18, 56, 44, 0.04);
+            transition: all 0.25s ease;
+        }
+
+        .feature-box:hover {
+            transform: translateY(-4px);
+            border-color: #174c3b;
+            box-shadow: 0 10px 24px rgba(18, 56, 44, 0.08);
+        }
+
+        .feature-icon-wrap {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: #eef3eb;
+            color: #174c3b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 14px;
+        }
+
+        .feature-box h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 16px;
+            font-weight: 800;
+            color: #12382c;
+            margin-bottom: 6px;
+        }
+
+        .feature-box p {
+            font-size: 13px;
+            color: #586960;
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        /* Banner Ajakan Lokasi */
+        .visit-banner {
+            background: linear-gradient(135deg, #12382c 0%, #174c3b 100%);
+            border-radius: 24px;
+            padding: 38px 36px;
+            color: #ffffff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 48px 0;
+            box-shadow: 0 14px 36px rgba(18, 56, 44, 0.16);
+            flex-wrap: wrap;
+            gap: 24px;
+        }
+
+        .visit-banner-info h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 26px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin-bottom: 8px;
+            color: #ffffff;
+        }
+
+        .visit-banner-info p {
+            font-size: 14px;
+            color: #c4d7cb;
+            margin: 0;
+        }
+
+        .visit-banner-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #d5e86c;
+            color: #12382c;
+            padding: 13px 26px;
+            border-radius: 14px;
+            font-size: 14px;
+            font-weight: 800;
+            text-decoration: none;
+            transition: all 0.25s ease;
+            box-shadow: 0 4px 14px rgba(213, 232, 108, 0.3);
+        }
+
+        .visit-banner-btn:hover {
+            background: #c2d854;
+            transform: translateY(-2px);
+        }
+
+        /* 4 Kolom Produk */
+        .menu-grid-4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        @media (max-width: 992px) {
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .menu-grid-4 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            .menu-grid-4 {
+                grid-template-columns: 1fr;
+            }
+            .visit-banner {
+                padding: 26px 20px;
+                text-align: center;
+                justify-content: center;
+            }
+            .hero-stats-mini {
+                flex-direction: column;
+                gap: 12px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="../css/bycafe-public-enhancements.css">
+    <link rel="stylesheet" href="../css/bycafe-home-about.css">
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="home.html" class="logo">
+                    <div class="logo-icon-svg">
+                        <i data-lucide="coffee" style="width:20px;height:20px;"></i>
+                    </div>
+                    ByCafe
+                </a>
+
+                <ul class="nav-links">
+                    <li><a href="home.html" class="active">Home</a></li>
+                    <li><a href="menu.html">Menu</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <!-- Hero Section -->
+        <section class="hero muncul">
+            <div class="hero-teks">
+                <span class="label-kecil">Artisanal Specialty Coffee di Malang</span>
+                <h1>Singgah sejenak,<br>nikmati ceritanya.</h1>
+                <p>
+                    Kopi pilihan, pastry hangat, dan ruang ramah untuk setiap obrolan. Temukan jeda ternyamanmu di pusat kota Malang bersama ByCafe.
+                </p>
+                
+                <div class="hero-btn-group">
+                    <a href="menu.html" class="btn-utama">
+                        Explore Menu
+                        <i data-lucide="arrow-up-right" style="width:16px;height:16px;"></i>
+                    </a>
+                    <a href="#tentang-lokasi" class="btn-sekunder">
+                        Tentang & Lokasi
+                        <i data-lucide="map-pin" style="width:16px;height:16px;"></i>
+                    </a>
+                </div>
+
+                <div class="hero-stats-mini">
+                    <div class="stat-mini-item">
+                        <span class="stat-mini-val">4.9 ★</span>
+                        <span class="stat-mini-label">Ulasan Pelanggan</span>
+                    </div>
+                    <div class="stat-mini-item">
+                        <span class="stat-mini-val">100%</span>
+                        <span class="stat-mini-label">Biji Kopi Lokal Pilihan</span>
+                    </div>
+                    <div class="stat-mini-item">
+                        <span class="stat-mini-val">07:00 - 22:00</span>
+                        <span class="stat-mini-label">Buka Setiap Hari</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-gambar">
+                <img src="../images/suasanacafe.jpg" alt="Suasana Nyaman ByCafe Malang" width="600" height="400" fetchpriority="high">
+                <div class="badge-gambar">
+                    <i data-lucide="map-pin" style="width:16px;height:16px;"></i>
+                    Jl. Melati No.17, Malang
+                </div>
+            </div>
+        </section>
+
+        <!-- 4 Pilar Keunggulan -->
+        <section class="features-grid muncul">
+            <div class="feature-box">
+                <div class="feature-icon-wrap">
+                    <i data-lucide="coffee" style="width:20px;height:20px;"></i>
+                </div>
+                <h3>Kopi Specialty</h3>
+                <p>Biji arabika pilihan dari petani lokal Jawa Timur, disangrai dengan presisi tinggi.</p>
+            </div>
+
+            <div class="feature-box">
+                <div class="feature-icon-wrap">
+                    <i data-lucide="wifi" style="width:20px;height:20px;"></i>
+                </div>
+                <h3>Ruang Produktif</h3>
+                <p>Stopkontak di setiap meja & WiFi cepat untuk kebutuhan kerja maupun tugas kuliah.</p>
+            </div>
+
+            <div class="feature-box">
+                <div class="feature-icon-wrap">
+                    <i data-lucide="croissant" style="width:20px;height:20px;"></i>
+                </div>
+                <h3>Pastry Fresh Daily</h3>
+                <p>Dipanggang setiap pagi untuk tekstur renyah dan cita rasa butter yang kaya.</p>
+            </div>
+
+            <div class="feature-box">
+                <div class="feature-icon-wrap">
+                    <i data-lucide="smile" style="width:20px;height:20px;"></i>
+                </div>
+                <h3>Pelayanan Hangat</h3>
+                <p>Barista berdedikasi yang siap menyambut dan meracik minuman sesuai seleramu.</p>
+            </div>
+        </section>
+
+        <!-- Cerita Singkat -->
+        
+
+        
+
+        
+
+        <!-- Tentang, cerita, lokasi, dan kontak berada di halaman Home -->
+        <section class="about-contact-hero muncul" id="tentang-lokasi">
+<span class="label-kecil">Tentang ByCafe</span>
+<h1>Ruang Hangat di Balik Setiap Cangkir</h1>
+<p>Kenali cerita ByCafe, suasana yang kami bangun, serta informasi lokasi dan kontak gerai dalam satu halaman.</p>
+</section>
+
+        <section class="story-section muncul">
+<div class="story-image-wrap">
+<img loading="lazy" decoding="async" alt="Suasana Gerai ByCafe Malang" height="380" src="../images/suasanacafe.jpg" width="600"/>
+<div class="story-badge">
+<span class="dot"></span>
+                    Gerai Malang • Buka Setiap Hari (07:00 - 22:00)
+                </div>
+</div>
+<div class="story-content">
+<h2>Lebih dari Sekadar Kafe, Ini Ruang untuk Berbagi Kisah</h2>
+<p>
+                    ByCafe didirikan dengan cita-cita sederhana: menghadirkan tempat singgah yang ramah dan menenangkan di tengah kesibukan kota Malang. Kami percaya bahwa secangkir kopi yang diracik dengan presisi memiliki kekuatan untuk merekatkan obrolan dan melahirkan ide baru.
+                </p>
+<p>
+                    Dengan perpaduan arsitektur bernuansa kayu hangat, pencahayaan alami yang lembut, serta alunan musik akustik, ByCafe menjadi rumah kedua bagi pekerja kreatif, pelajar, keluarga, dan para penikmat kopi yang mencari ketenangan.
+                </p>
+<div style="display:flex; gap:10px; margin-top:18px;">
+<span class="tag" style="background:#eef3eb; color:#174c3b; padding:6px 14px; border-radius:20px; font-size:12.5px; font-weight:700;">100% Arabika Lokal Malang</span>
+<span class="tag" style="background:#eef3eb; color:#174c3b; padding:6px 14px; border-radius:20px; font-size:12.5px; font-weight:700;">Pastry Dipanggang Segar</span>
+</div>
+</div>
+</section>
+
+        <section class="pillars-grid muncul">
+<div class="pillar-card">
+<div class="pillar-icon">
+<i data-lucide="coffee" style="width:22px;height:22px;"></i>
+</div>
+<h3>Biji Kopi Specialty</h3>
+<p>Kami bermitra langsung dengan petani kopi lereng gunung di Jawa Timur untuk memastikan kualitas biji kopi pilihan grade tertinggi dengan profil roasting terbaik.</p>
+</div>
+<div class="pillar-card">
+<div class="pillar-icon">
+<i data-lucide="sparkles" style="width:22px;height:22px;"></i>
+</div>
+<h3>Ruang Nyaman &amp; Produktif</h3>
+<p>Dilengkapi stopkontak di setiap sudut meja, jaringan WiFi berkecepatan tinggi, serta tata ruang ergonomis yang mendukung sesi kerja mendalam maupun santai.</p>
+</div>
+<div class="pillar-card">
+<div class="pillar-icon">
+<i data-lucide="heart-handshake" style="width:22px;height:22px;"></i>
+</div>
+<h3>Pelayanan Tulus</h3>
+<p>Setiap cangkir disajikan dengan senyuman dan kehangatan oleh para barista kami yang berdedikasi memberikan pengalaman terbaik bagi Anda.</p>
+</div>
+</section>
+
+        <section class="contact-section muncul" id="lokasi">
+<div class="contact-grid">
+<div class="contact-info-col">
+<span class="label-kecil">Informasi Gerai</span>
+<h2>Lokasi &amp; Kontak ByCafe</h2>
+<p class="sub">Kami selalu senang menyambut kehadiran Anda. Silakan hubungi kami untuk informasi reservasi meja atau pesanan khusus.</p>
+<div class="contact-list">
+<div class="contact-item">
+<div class="contact-item-icon">
+<i data-lucide="map-pin" style="width:18px;height:18px;"></i>
+</div>
+<div class="contact-item-text">
+<div class="label">Alamat Gerai</div>
+<div class="val">Jl. Melati No.17, Malang, Jawa Timur</div>
+</div>
+</div>
+<div class="contact-item">
+<div class="contact-item-icon">
+<i data-lucide="clock" style="width:18px;height:18px;"></i>
+</div>
+<div class="contact-item-text">
+<div class="label">Jam Operasional</div>
+<div class="val">07:00 - 22:00 WIB (Senin - Minggu)</div>
+</div>
+</div>
+<div class="contact-item">
+<div class="contact-item-icon">
+<i data-lucide="phone" style="width:18px;height:18px;"></i>
+</div>
+<div class="contact-item-text">
+<div class="label">Kontak Reservasi / WhatsApp</div>
+<div class="val">0812 3456 7890</div>
+</div>
+</div>
+<div class="contact-item">
+<div class="contact-item-icon">
+<i data-lucide="instagram" style="width:18px;height:18px;"></i>
+</div>
+<div class="contact-item-text">
+<div class="label">Media Sosial</div>
+<div class="val">@bycafe.malang (Instagram &amp; TikTok)</div>
+</div>
+</div>
+</div>
+<div class="contact-actions">
+<a class="btn-contact-action" href="https://wa.me/6281234567890" rel="noopener" target="_blank">
+<i data-lucide="message-circle" style="width:16px;height:16px;"></i>
+                            Chat WhatsApp
+                        </a>
+<button class="btn-contact-outline" onclick="salinAlamat()" type="button">
+<i data-lucide="copy" style="width:16px;height:16px;"></i>
+                            Salin Alamat
+                        </button>
+</div>
+</div>
+<!-- Peta OpenStreetMap Interaktif -->
+<div class="map-col">
+<iframe src="https://www.openstreetmap.org/export/embed.html?bbox=112.6200%2C-7.9850%2C112.6450%2C-7.9650&amp;layer=mapnik&amp;marker=-7.9750%2C112.6325" title="Peta Lokasi ByCafe Malang"></iframe>
+</div>
+</div>
+</section>
+
+        <!-- Preview Menu Unggulan (4 Produk) -->
+        <section class="menu-unggulan">
+            <div class="menu-header-bar muncul">
+                <div>
+                    <span class="label-kecil" style="margin-bottom:4px; display:inline-block;">Rekomendasi Barista</span>
+                    <h2>Teman untuk jedamu</h2>
+                </div>
+                <a href="menu.html" class="link-panah">
+                    Lihat semua menu
+                    <i data-lucide="arrow-right" style="width:16px;height:16px;"></i>
+                </a>
+            </div>
+
+            <div class="menu-grid-4">
+                <div class="card-produk muncul">
+                    <img loading="lazy" decoding="async" src="../images/kopisusu.jpg" alt="Kopi Susu Rimbun" width="400" height="200">
+                    <div class="card-info">
+                        <span class="kategori">Signature Coffee</span>
+                        <div class="baris-nama-harga">
+                            <h3>Kopi Susu Rimbun</h3>
+                            <span class="harga">Rp 24.000</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-produk muncul">
+                    <img loading="lazy" decoding="async" src="../images/matcha.jpg" alt="Es Matcha Aren" width="400" height="200">
+                    <div class="card-info">
+                        <span class="kategori">Non-Coffee Signature</span>
+                        <div class="baris-nama-harga">
+                            <h3>Es Matcha Aren</h3>
+                            <span class="harga">Rp 28.000</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-produk muncul">
+                    <img loading="lazy" decoding="async" src="../images/croissant.jpg" alt="Croissant Almond" width="400" height="200">
+                    <div class="card-info">
+                        <span class="kategori">Artisan Pastry</span>
+                        <div class="baris-nama-harga">
+                            <h3>Croissant Almond</h3>
+                            <span class="harga">Rp 26.000</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-produk muncul">
+                    <img loading="lazy" decoding="async" src="../images/iced-latte.jpg" alt="Iced Latte Macchiato" width="400" height="200">
+                    <div class="card-info">
+                        <span class="kategori">Classic Espresso</span>
+                        <div class="baris-nama-harga">
+                            <h3>Iced Latte</h3>
+                            <span class="harga">Rp 25.000</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Banner Kunjungan -->
+        <section class="visit-banner muncul">
+            <div class="visit-banner-info">
+                <h2>Ingin menikmati seduhan hari ini?</h2>
+                <p>Kami buka setiap hari pukul 07:00 - 22:00 WIB di Jl. Melati No.17, Malang.</p>
+            </div>
+            <a href="#lokasi" class="visit-banner-btn">
+                <i data-lucide="map-pin" style="width:16px;height:16px;"></i>
+                Lihat Lokasi & Kontak
+            </a>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-atas">
+                <div class="footer-logo">
+                    <div class="logo-icon-svg" style="background: rgba(255,255,255,0.15); color: #d5e86c;">
+                        <i data-lucide="coffee" style="width:20px;height:20px;"></i>
+                    </div>
+                    ByCafe Malang
+                </div>
+                
+                <div class="footer-menu">
+                    <a href="home.html">Home</a>
+                    <a href="menu.html">Menu</a>
+                </div>
+
+                <div class="footer-alamat">
+                    <p>Jl. Melati No.17, Malang</p>
+                    <p>0812 3456 7890 • Buka 07:00 - 22:00 WIB</p>
+                </div>
+            </div>
+
+            <div class="footer-bawah">
+                <p>© 2026 ByCafe. Semua hak dilindungi.</p>
+                <p>Secangkir cerita, sepenuh hati di Malang.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/interactions.js"></script>
+    <script src="../js/lucide.min.js"></script>
+    <!-- Motion stack (GSAP + ScrollTrigger, Lenis, Motion) dimuat async oleh bycafe-motion.js -->
+    <script src="../js/bycafe-motion.js"></script>
+    <script>
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+            window.lucide.createIcons({
+                attrs: {
+                    'stroke-width': 2,
+                    'class': 'lucide-icon'
+                }
+            });
+        }
+
+        window.salinAlamat = function () {
+            const alamat = "Jl. Melati No.17, Malang, Jawa Timur";
+            if (typeof window.salinTeks === 'function') {
+                window.salinTeks(alamat, 'Alamat');
+                return;
+            }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(alamat).then(() => alert('Alamat ByCafe berhasil disalin.')).catch(() => alert(alamat));
+            } else {
+                alert(alamat);
+            }
+        };
+    </script>
+</body>
+</html>

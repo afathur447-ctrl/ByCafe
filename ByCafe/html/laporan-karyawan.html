@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ByCafe - Laporan Karyawan & Shift</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/pos-system.css">
+    <style>
+        body.karyawan-body {
+            background-color: #f6f4ee;
+            color: #1e2d27;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .pos-sidebar {
+            width: 220px;
+            background-color: #12382c;
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 28px 20px;
+            flex-shrink: 0;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            border-right: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 4px 0 24px rgba(18, 56, 44, 0.12);
+            z-index: 50;
+        }
+
+        .pos-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 22px;
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: -0.5px;
+            margin-bottom: 28px;
+        }
+
+        .pos-brand-icon {
+            width: 36px;
+            height: 36px;
+            background: #d5e86c;
+            color: #12382c;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(213, 232, 108, 0.3);
+        }
+
+        .pos-nav-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            list-style: none;
+        }
+
+        .pos-nav-item a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 11px 14px;
+            border-radius: 12px;
+            font-size: 13.5px;
+            color: #c4d7cb;
+            font-weight: 600;
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .pos-nav-item a svg {
+            width: 18px;
+            height: 18px;
+            stroke-width: 2.2;
+        }
+
+        .pos-nav-item.active a {
+            background-color: #d5e86c;
+            color: #12382c;
+            font-weight: 700;
+            box-shadow: 0 4px 16px rgba(213, 232, 108, 0.25);
+        }
+
+        .pos-nav-item a:hover:not(.active a) {
+            background-color: rgba(255, 255, 255, 0.08);
+            color: #ffffff;
+            transform: translateX(3px);
+        }
+
+        .pos-nav-divider {
+            height: 1px;
+            background: rgba(255, 255, 255, 0.1);
+            margin: 8px 0;
+        }
+
+        .pos-user-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-top: 16px;
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .pos-avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: #d5e86c;
+            color: #12382c;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 14px;
+        }
+
+        .pos-user-info .name {
+            font-size: 13px;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .pos-user-info .role {
+            font-size: 11px;
+            color: #c4d7cb;
+        }
+
+        /* AREA UTAMA */
+        .karyawan-main {
+            flex: 1;
+            padding: 32px 36px;
+            overflow-y: auto;
+            max-width: 1280px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .page-header-row {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+
+        @media (min-width: 768px) {
+            .page-header-row {
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+            }
+        }
+
+        .page-header-row h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 28px;
+            font-weight: 800;
+            color: #12382c;
+            letter-spacing: -0.5px;
+            margin-bottom: 2px;
+        }
+
+        .page-header-row p {
+            font-size: 13.5px;
+            color: #586960;
+        }
+
+        .btn-action-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #174c3b;
+            color: #ffffff;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(23, 76, 59, 0.2);
+            transition: all 0.2s ease;
+        }
+
+        .btn-action-primary:hover {
+            background: #12382c;
+            transform: translateY(-2px);
+        }
+
+        /* Grid Kartu Shift */
+        .shift-kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .shift-kpi-card {
+            background: #ffffff;
+            border: 1px solid #e8e5de;
+            border-radius: 16px;
+            padding: 18px 20px;
+            box-shadow: 0 4px 16px -2px rgba(18, 56, 44, 0.04);
+        }
+
+        .shift-kpi-title {
+            font-size: 12px;
+            font-weight: 700;
+            color: #88978f;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+        }
+
+        .shift-kpi-val {
+            font-family: 'Outfit', sans-serif;
+            font-size: 24px;
+            font-weight: 800;
+            color: #12382c;
+        }
+
+        /* Tabel Karyawan Sesuai Figma */
+        .card-table-wrap {
+            background: #ffffff;
+            border: 1px solid #e8e5de;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px -2px rgba(18, 56, 44, 0.05);
+            margin-bottom: 24px;
+        }
+
+        .card-table-header {
+            padding: 18px 22px;
+            border-bottom: 1.5px solid #ece8df;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card-table-header h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 18px;
+            font-weight: 800;
+            color: #12382c;
+        }
+
+        .karyawan-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13.5px;
+        }
+
+        .karyawan-table th {
+            background: #fbf9f5;
+            padding: 12px 20px;
+            text-align: left;
+            font-size: 12px;
+            font-weight: 700;
+            color: #586960;
+            border-bottom: 1px solid #eeebe3;
+        }
+
+        .karyawan-table td {
+            padding: 14px 20px;
+            border-bottom: 1px solid #f2efe9;
+            vertical-align: middle;
+        }
+
+        .staf-avatar-box {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: #eef3eb;
+            color: #174c3b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 13px;
+        }
+
+        .staf-name-cell {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 11.5px;
+            font-weight: 800;
+        }
+
+        .status-bertugas { background: rgba(213, 232, 108, 0.35); color: #12382c; }
+        .status-selesai { background: #e1ede6; color: #174c3b; }
+
+        /* Panel Khusus Shift Kasir Saya */
+        .kasir-personal-box {
+            display: none;
+            background: #ffffff;
+            border: 1px solid #e8e5de;
+            border-radius: 20px;
+            padding: 28px;
+            box-shadow: 0 4px 20px -2px rgba(18, 56, 44, 0.05);
+            margin-bottom: 24px;
+        }
+
+        .kasir-stat-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 18px;
+            padding: 20px 0;
+            border-top: 1px dashed #e6e3dc;
+            border-bottom: 1px dashed #e6e3dc;
+            margin: 20px 0;
+        }
+    </style>
+    <link rel="stylesheet" href="../css/bycafe-consistency.css">
+    <link rel="stylesheet" href="../css/bycafe-sidebar.css">
+</head>
+<body class="karyawan-body">
+
+    <!-- 1. SIDEBAR GLOBAL REUSABLE VIA SIDEBAR.JS -->
+    <aside class="pos-sidebar" id="sidebarContainer"></aside>
+
+    <!-- 2. AREA UTAMA LAPORAN KARYAWAN -->
+    <main class="karyawan-main">
+        
+        <div class="page-header-row">
+            <div>
+                <h1 id="pageTitle">Laporan Karyawan & Shift</h1>
+                <p id="pageSub">Monitoring absensi kehadiran, jam kerja, dan performa pesanan seluruh staf gerai.</p>
+            </div>
+            <div style="display:flex; gap:10px; align-items:center;">
+                <!-- Filter Khusus Owner -->
+                <div id="ownerFilterControls" style="display:flex; gap:8px;">
+                    <select id="filterStaffSelect" class="filter-period-select" onchange="filterLaporanStaf(this.value)" style="padding:8px 12px; border-radius:12px; border:1.5px solid #e6e3dc; background:#fff; font-weight:700;">
+                        <option value="semua">Semua Staf Gerai</option>
+                        <option value="reva">Reva Amelia (Kasir)</option>
+                        <option value="nadia">Nadia Putri (Barista)</option>
+                    </select>
+
+                    <select id="filterShiftSelect" class="filter-period-select" onchange="filterLaporanPeriode(this.value)" style="padding:8px 12px; border-radius:12px; border:1.5px solid #e6e3dc; background:#fff; font-weight:700;">
+                        <option value="hari-ini">Hari Ini (18 Nov)</option>
+                        <option value="minggu-ini">Minggu Ini</option>
+                        <option value="bulan-ini">Bulan Ini</option>
+                    </select>
+                </div>
+
+                <button type="button" class="btn-action-primary" onclick="tampilkanToast('Rekap shift karyawan berhasil dicetak!', 'sukses')">
+                    <i data-lucide="printer" style="width:16px;height:16px;"></i>
+                    Cetak Rekap Shift
+                </button>
+            </div>
+        </div>
+
+        <!-- TAMPILAN OWNER: Ringkasan 4 Kartu KPI -->
+        <div class="shift-kpi-grid" id="ownerKpiGrid">
+            <div class="shift-kpi-card">
+                <div class="shift-kpi-title">Total Staf Aktif</div>
+                <div class="shift-kpi-val">3 Orang</div>
+            </div>
+            <div class="shift-kpi-card">
+                <div class="shift-kpi-title">Shift Berjalan</div>
+                <div class="shift-kpi-val">Shift Sore</div>
+            </div>
+            <div class="shift-kpi-card">
+                <div class="shift-kpi-title">Total Transaksi Hari Ini</div>
+                <div class="shift-kpi-val">80 Order</div>
+            </div>
+            <div class="shift-kpi-card">
+                <div class="shift-kpi-title">Total Omzet Shift</div>
+                <div class="shift-kpi-val">Rp 45.200.000</div>
+            </div>
+        </div>
+
+        <!-- TAMPILAN KASIR: Rekap Khusus Shift Sendiri -->
+        <div class="kasir-personal-box" id="kasirPersonalBox">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+                <div>
+                    <h2 style="font-family:'Outfit', sans-serif; font-size:22px; font-weight:800; color:#12382c;">Rekap Shift Kasir Saya</h2>
+                    <p style="font-size:13px; color:#586960;">Detail setoran uang tunai dan transaksi yang Anda layani pada sesi ini.</p>
+                </div>
+                <span class="status-badge status-bertugas">Sesi Aktif</span>
+            </div>
+
+            <div class="kasir-stat-row">
+                <div>
+                    <div style="font-size:12px; color:#88978f; font-weight:700;">KASIR BERTUGAS</div>
+                    <div style="font-size:16px; font-weight:800; color:#12382c;" id="kasirNamaDisplay">Reva Amelia</div>
+                </div>
+                <div>
+                    <div style="font-size:12px; color:#88978f; font-weight:700;">TRANSAKSI DILAYANI</div>
+                    <div style="font-size:16px; font-weight:800; color:#12382c;">48 Transaksi</div>
+                </div>
+                <div>
+                    <div style="font-size:12px; color:#88978f; font-weight:700;">UANG TUNAI DI LACI</div>
+                    <div style="font-size:16px; font-weight:800; color:#174c3b;">Rp 2.450.000</div>
+                </div>
+                <div>
+                    <div style="font-size:12px; color:#88978f; font-weight:700;">NON-TUNAI (QRIS/DEBIT)</div>
+                    <div style="font-size:16px; font-weight:800; color:#12382c;">Rp 6.120.000</div>
+                </div>
+            </div>
+
+            <div style="display:flex; justify-content:flex-end; gap:10px;">
+                <button type="button" class="btn-action-primary" onclick="tampilkanToast('Shift berhasil ditutup dan struk rekap kasir dicetak!', 'sukses')">
+                    Tutup Shift & Cetak Setoran
+                </button>
+            </div>
+        </div>
+
+        <!-- TABEL REKAP SEMUA KARYAWAN SESUAI FIGMA (KHUSUS OWNER) -->
+        <div class="card-table-wrap" id="cardTableAllStaff">
+            <div class="card-table-header">
+                <h2>Jadwal & Performa Seluruh Staf Gerai</h2>
+                <span style="font-size:12.5px; color:#748078; font-weight:600;">18 Nov 2026 • Gerai Malang</span>
+            </div>
+            <table class="karyawan-table" id="allStaffTable">
+                <thead>
+                    <tr>
+                        <th>Nama Staf</th>
+                        <th>Peran Gerai</th>
+                        <th>Jadwal Shift</th>
+                        <th>Order Dilayani</th>
+                        <th>Total Omzet</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr data-staff="dimas">
+                        <td>
+                            <div class="staf-name-cell">
+                                <div class="staf-avatar-box">D</div>
+                                <div>
+                                    <strong>Dimas Setiawan</strong>
+                                    <div style="font-size:11.5px; color:#88978f;">ID: OW-001</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>Owner & Store Head</td>
+                        <td>Sepanjang Hari</td>
+                        <td>Semua (80 order)</td>
+                        <td><strong style="color:#174c3b;">Rp 45.200.000</strong></td>
+                        <td><span class="status-badge status-bertugas">● Aktif Mengawasi</span></td>
+                    </tr>
+                    <tr data-staff="reva">
+                        <td>
+                            <div class="staf-name-cell">
+                                <div class="staf-avatar-box" style="background:#fbeee8; color:#a13d17;">R</div>
+                                <div>
+                                    <strong>Reva Amelia</strong>
+                                    <div style="font-size:11.5px; color:#88978f;">ID: KR-012</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>Kasir Utama</td>
+                        <td>Shift Pagi (07:00 - 15:00)</td>
+                        <td>48 pesanan</td>
+                        <td><strong style="color:#174c3b;">Rp 24.800.000</strong></td>
+                        <td><span class="status-badge status-selesai">✓ Shift Selesai</span></td>
+                    </tr>
+                    <tr data-staff="nadia">
+                        <td>
+                            <div class="staf-name-cell">
+                                <div class="staf-avatar-box" style="background:#eef3eb; color:#174c3b;">N</div>
+                                <div>
+                                    <strong>Nadia Putri</strong>
+                                    <div style="font-size:11.5px; color:#88978f;">ID: BR-004</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>Barista Utama</td>
+                        <td>Shift Sore (15:00 - 22:00)</td>
+                        <td>32 pesanan</td>
+                        <td><strong style="color:#174c3b;">Rp 20.400.000</strong></td>
+                        <td><span class="status-badge status-bertugas">● Sedang Bertugas</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </main>
+
+    <script src="../js/interactions.js"></script>
+    <script src="../js/lucide.min.js"></script>
+    <script src="../js/sidebar.js"></script>
+    <!-- Motion stack (GSAP + ScrollTrigger, Lenis, Motion) dimuat async oleh bycafe-motion.js -->
+    <script src="../js/bycafe-motion.js"></script>
+    <script>
+        // Sesi
+        const userRaw = localStorage.getItem('bycafe_user') || localStorage.getItem('bycafe_staff');
+        let user = { role: 'kasir', nama: 'Pengguna' };
+        if (userRaw) {
+            try {
+                user = JSON.parse(userRaw);
+            } catch(e) {}
+        }
+
+        const ownerKpi = document.getElementById('ownerKpiGrid');
+        const ownerFilters = document.getElementById('ownerFilterControls');
+        const cardAllStaff = document.getElementById('cardTableAllStaff');
+        const kasirBox = document.getElementById('kasirPersonalBox');
+
+        // PEMBATASAN AKSES BERDASARKAN ROLE:
+        if (user.role === 'owner') {
+            // Owner: Lihat rekap semua staf, filter, KPI omzet total
+            if (ownerKpi) ownerKpi.style.display = 'grid';
+            if (ownerFilters) ownerFilters.style.display = 'flex';
+            if (cardAllStaff) cardAllStaff.style.display = 'block';
+            if (kasirBox) kasirBox.style.display = 'none';
+        } else {
+            // Karyawan: HANYA lihat laporan dirinya sendiri, sembunyikan data orang lain
+            if (ownerKpi) ownerKpi.style.display = 'none';
+            if (ownerFilters) ownerFilters.style.display = 'none';
+            if (cardAllStaff) cardAllStaff.style.display = 'none';
+            if (kasirBox) kasirBox.style.display = 'block';
+
+            const kasirNama = document.getElementById('kasirNamaDisplay');
+            if (kasirNama) kasirNama.innerText = user.nama;
+            const pTitle = document.getElementById('pageTitle');
+            if (pTitle) pTitle.innerText = 'Laporan Shift & Rekap Setoran Saya';
+            const pSub = document.getElementById('pageSub');
+            if (pSub) pSub.innerText = 'Rekapitulasi pesanan yang Anda layani dan saldo uang tunai shift aktif.';
+        }
+
+        // Filter laporan bersumber dari transaksi lokal yang tersimpan.
+        let selectedStaffFilter = 'semua';
+        let selectedPeriodFilter = 'hari-ini';
+        function filterLaporanStaf(val) {
+            selectedStaffFilter = val || 'semua';
+            refreshPersonalAndOwnerReport();
+            if (typeof tampilkanToast === 'function') tampilkanToast('Filter staf diperbarui.', 'info');
+        }
+        function filterLaporanPeriode(val) {
+            selectedPeriodFilter = val || 'hari-ini';
+            refreshPersonalAndOwnerReport();
+            if (typeof tampilkanToast === 'function') tampilkanToast('Periode laporan diperbarui.', 'info');
+        }
+        function formatRupiahReport(value) { return 'Rp ' + Math.round(value || 0).toLocaleString('id-ID'); }
+        function loadReportTransactions() {
+            try { const list = JSON.parse(localStorage.getItem('bycafe_history') || '[]'); return Array.isArray(list) ? list : []; }
+            catch (e) { return []; }
+        }
+        function isInSelectedPeriod(trx) {
+            if (selectedPeriodFilter === 'semua') return true;
+            const date = trx.timestamp ? new Date(trx.timestamp) : new Date(trx.tanggal || '');
+            if (!date || Number.isNaN(date.getTime())) return selectedPeriodFilter === 'semua';
+            const now = new Date();
+            if (selectedPeriodFilter === 'hari-ini') return date.toDateString() === now.toDateString();
+            if (selectedPeriodFilter === 'minggu-ini') {
+                const start = new Date(now); start.setDate(now.getDate() - 6); start.setHours(0,0,0,0);
+                return date >= start && date <= now;
+            }
+            if (selectedPeriodFilter === 'bulan-ini') return date.getMonth() === now.getMonth() && date.getFullYear() === now.getFullYear();
+            return true;
+        }
+        function refreshPersonalAndOwnerReport() {
+            const history = loadReportTransactions().filter(isInSelectedPeriod);
+            const mine = history.filter(t => (t.kasir || '').toLowerCase() === (user.nama || '').toLowerCase());
+            const totalOmzet = rows => rows.reduce((sum, trx) => sum + Number(trx.total || 0), 0);
+            const totalTunai = rows => rows.filter(t => t.metode === 'Tunai').reduce((sum, t) => sum + Number(t.total || 0), 0);
+            const totalNonTunai = rows => rows.filter(t => t.metode !== 'Tunai').reduce((sum, t) => sum + Number(t.total || 0), 0);
+            const periodLabel = { 'hari-ini':'Hari Ini', 'minggu-ini':'7 Hari Terakhir', 'bulan-ini':'Bulan Ini', 'semua':'Semua Periode' }[selectedPeriodFilter] || 'Hari Ini';
+            const headerLabel = document.querySelector('#cardTableAllStaff .card-table-header span');
+            if (headerLabel) headerLabel.textContent = `${periodLabel} • Gerai ByCafe`;
+            if (user.role === 'owner') {
+                const cards = ownerKpi ? ownerKpi.querySelectorAll('.shift-kpi-card .shift-kpi-val') : [];
+                if (cards[0]) cards[0].textContent = '2 Orang';
+                if (cards[1]) cards[1].textContent = periodLabel;
+                if (cards[2]) cards[2].textContent = history.length + ' Order';
+                if (cards[3]) cards[3].textContent = formatRupiahReport(totalOmzet(history));
+                let rowsToShow = history;
+                if (selectedStaffFilter !== 'semua') rowsToShow = rowsToShow.filter(t => (t.kasir || '').toLowerCase().startsWith(selectedStaffFilter.toLowerCase()));
+                const staffMap = new Map();
+                if (selectedStaffFilter === 'semua' || selectedStaffFilter === 'reva') staffMap.set('reva amelia', {name:'Reva Amelia', count:0, total:0});
+                if (selectedStaffFilter === 'semua' || selectedStaffFilter === 'nadia') staffMap.set('nadia putri', {name:'Nadia Putri', count:0, total:0});
+                rowsToShow.forEach(t => {
+                    const name = t.kasir || 'Tidak diketahui';
+                    const key = name.toLowerCase();
+                    if (!staffMap.has(key)) staffMap.set(key, {name, count:0, total:0});
+                    const item = staffMap.get(key); item.count++; item.total += Number(t.total || 0);
+                });
+                const tbody = document.querySelector('#allStaffTable tbody');
+                if (tbody && staffMap.size) {
+                    tbody.innerHTML = Array.from(staffMap.values()).map(st => `
+                        <tr data-staff="${st.name.toLowerCase().replace(/[^a-z0-9]+/g,'-')}">
+                            <td><div class="staf-name-cell"><div class="staf-avatar-box">${(st.name[0] || 'K').toUpperCase()}</div><div><strong>${st.name}</strong><div style="font-size:11.5px;color:#88978f">Rekap transaksi tersimpan</div></div></div></td>
+                            <td>Karyawan</td><td>${periodLabel}</td><td>${st.count} pesanan</td>
+                            <td><strong style="color:#174c3b">${formatRupiahReport(st.total)}</strong></td>
+                            <td><span class="status-badge status-selesai">● Tercatat</span></td>
+                        </tr>`).join('');
+                } else if (tbody) {
+                    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:24px;color:#748078">Belum ada data karyawan.</td></tr>';
+                }
+            } else {
+                const stats = document.querySelectorAll('#kasirPersonalBox .kasir-stat-row > div');
+                if (stats[1]) stats[1].querySelector('div:last-child').textContent = mine.length + ' Transaksi';
+                if (stats[2]) stats[2].querySelector('div:last-child').textContent = formatRupiahReport(totalTunai(mine));
+                if (stats[3]) stats[3].querySelector('div:last-child').textContent = formatRupiahReport(totalNonTunai(mine));
+            }
+        }
+        refreshPersonalAndOwnerReport();
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,1345 @@
+/* ==========================================================================
+   BYCAFE - MODERN ARTISANAL CAFE DESIGN SYSTEM
+   Palette: Forest (#143f32), Sage (#285746), Lime Accent (#d5e86c), Warm Cream (#fbf9f5)
+   Typography: 'Plus Jakarta Sans' + 'Outfit' (Modern, clean, tactile, 0% AI-slop)
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+/* 1. RESET & FOUNDATIONS */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg-cream: #fbf9f5;
+    --bg-surface: #ffffff;
+    --bg-muted: #f2efe9;
+    --brand-dark: #12382c;
+    --brand-primary: #174c3b;
+    --brand-light: #21634e;
+    --accent-lime: #d5e86c;
+    --accent-lime-hover: #c4d75b;
+    --text-primary: #1e2d27;
+    --text-secondary: #586960;
+    --text-muted: #88978f;
+    --border-subtle: #e6e3dc;
+    --border-strong: #d0ccc3;
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    --radius-lg: 20px;
+    --radius-xl: 28px;
+    --shadow-soft: 0 4px 20px -2px rgba(18, 56, 44, 0.06);
+    --shadow-lift: 0 12px 30px -4px rgba(18, 56, 44, 0.12);
+    --shadow-pop: 0 20px 40px -8px rgba(18, 56, 44, 0.16);
+    --font-heading: 'Outfit', sans-serif;
+    --font-body: 'Plus Jakarta Sans', -apple-system, sans-serif;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--bg-cream);
+    color: var(--text-primary);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+.container {
+    width: 125%;
+    max-width: 1900px;
+    margin: 0 auto;
+    padding: 0 28px;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+    outline: none;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+button:active, .btn-taktil:active {
+    transform: scale(0.97);
+}
+
+/* 2. NAVBAR MODERN (PUBLIC) */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 999;
+    background: rgba(251, 249, 245, 0.88);
+    backdrop-filter: blur(14px);
+    transition: box-shadow 0.25s ease, background 0.25s ease;
+}
+
+header.navbar-scroll {
+    background: rgba(255, 255, 255, 0.94);
+    box-shadow: 0 4px 20px rgba(18, 56, 44, 0.05);
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 84px;
+    border-bottom: 1px solid rgba(230, 227, 220, 0.8);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--font-heading);
+    font-size: 23px;
+    font-weight: 800;
+    color: var(--brand-dark);
+    letter-spacing: -0.5px;
+}
+
+.logo-icon-svg {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: var(--brand-dark);
+    color: var(--accent-lime);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(18, 56, 44, 0.15);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 36px;
+    align-items: center;
+}
+
+.nav-links a {
+    font-size: 14.5px;
+    color: var(--text-secondary);
+    font-weight: 600;
+    position: relative;
+    padding: 8px 0;
+}
+
+.nav-links a:hover {
+    color: var(--brand-dark);
+}
+
+.nav-links a.active {
+    color: var(--brand-dark);
+    font-weight: 700;
+}
+
+.nav-links a.active::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 100%;
+    height: 2.5px;
+    background: var(--brand-primary);
+    border-radius: 2px;
+}
+
+.btn-login {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: var(--brand-dark);
+    color: #ffffff;
+    padding: 10px 22px;
+    border-radius: 12px;
+    font-size: 13.5px;
+    font-weight: 600;
+    box-shadow: 0 4px 14px rgba(18, 56, 44, 0.18);
+}
+
+.btn-login:hover {
+    background-color: var(--brand-light);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(18, 56, 44, 0.25);
+}
+
+/* 3. BUTTONS & SHARED PILLS */
+.btn-utama {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background-color: var(--brand-primary);
+    color: #ffffff;
+    padding: 16px 29px;
+    border-radius: 12px;
+    font-size: 17.5px;
+    font-weight: 600;
+    box-shadow: 0 4px 16px rgba(23, 76, 59, 0.2);
+}
+
+.btn-utama:hover {
+    background-color: var(--brand-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(23, 76, 59, 0.28);
+}
+
+.btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: transparent;
+    color: var(--brand-dark);
+    border: 1.5px solid var(--border-strong);
+    padding: 12px 24px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.btn-outline:hover {
+    border-color: var(--brand-primary);
+    background: rgba(23, 76, 59, 0.04);
+}
+
+.link-panah {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--brand-primary);
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.link-panah:hover {
+    color: var(--brand-dark);
+    gap: 9px;
+}
+
+.label-kecil {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--brand-primary);
+    margin-bottom: 12px;
+}
+
+.label-kecil::before {
+    content: '';
+    display: inline-block;
+    width: 16px;
+    height: 3px;
+    background: var(--accent-lime);
+    border-radius: 2px;
+}
+
+/* 4. ANIMASI SCROLL HALUS */
+.muncul {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1), transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.muncul.terlihat {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* 5. HERO & HOME PAGE STYLES */
+.hero {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-xl);
+    display: flex;
+    overflow: hidden;
+    margin-top: 24px;
+    margin-bottom: 48px;
+    box-shadow: var(--shadow-soft);
+}
+
+.hero-teks {
+    flex: 1.15;
+    padding: 56px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.hero-teks h1 {
+    font-family: var(--font-heading);
+    font-size: 82px;
+    line-height: 1.1;
+    letter-spacing: -1.5px;
+    color: var(--brand-dark);
+    margin-bottom: 18px;
+    font-weight: 800;
+}
+
+.hero-teks p {
+    color: var(--text-secondary);
+    font-size: 20px;
+    line-height: 1.65;
+    margin-bottom: 28px;
+    max-width: 480px;
+}
+
+.hero-gambar {
+    flex: 0.95;
+    position: relative;
+    min-height: 420px;
+}
+
+.hero-gambar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.badge-gambar {
+    position: absolute;
+    bottom: 24px;
+    left: 24px;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(10px);
+    color: var(--brand-dark);
+    padding: 10px 18px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 700;
+    box-shadow: 0 10px 24px rgba(18, 56, 44, 0.12);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.cerita-singkat {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 48px;
+    padding: 32px 0;
+    margin-bottom: 48px;
+}
+
+.cerita-singkat h2 {
+    font-family: var(--font-heading);
+    font-size: 32px;
+    line-height: 1.25;
+    color: var(--brand-dark);
+    letter-spacing: -0.8px;
+    width: 380px;
+    flex-shrink: 0;
+}
+
+.cerita-singkat .teks p {
+    color: var(--text-secondary);
+    font-size: 15.5px;
+    line-height: 1.7;
+    margin-bottom: 12px;
+}
+
+.menu-unggulan {
+    margin-bottom: 72px;
+}
+
+.menu-header-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 24px;
+}
+
+.menu-header-bar h2 {
+    font-family: var(--font-heading);
+    font-size: 30px;
+    color: var(--brand-dark);
+    letter-spacing: -0.5px;
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.card-produk {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: var(--shadow-soft);
+}
+
+.card-produk:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lift);
+    border-color: rgba(23, 76, 59, 0.3);
+}
+
+.card-produk img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.card-info {
+    padding: 18px 22px;
+}
+
+.card-info .kategori {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--brand-primary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+    display: block;
+}
+
+.card-info .baris-nama-harga {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card-info h3 {
+    font-family: var(--font-heading);
+    font-size: 18px;
+    color: var(--text-primary);
+    font-weight: 700;
+}
+
+.card-info .harga {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--brand-primary);
+}
+
+/* 6. HALAMAN ABOUT & CONTACT */
+.about-section {
+    display: flex;
+    align-items: center;
+    gap: 48px;
+    margin: 40px 0 60px;
+}
+
+.about-gambar {
+    flex: 1;
+    position: relative;
+}
+
+.about-gambar img {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-lift);
+}
+
+.badge-about {
+    position: absolute;
+    bottom: 24px;
+    left: 24px;
+    background: var(--brand-dark);
+    color: #ffffff;
+    padding: 12px 20px;
+    border-radius: 12px;
+    font-size: 13.5px;
+    font-weight: 600;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.about-teks {
+    flex: 1.2;
+}
+
+.about-teks h1 {
+    font-family: var(--font-heading);
+    font-size: 44px;
+    line-height: 1.15;
+    color: var(--brand-dark);
+    letter-spacing: -1px;
+    margin-bottom: 20px;
+}
+
+.about-teks p {
+    color: var(--text-secondary);
+    font-size: 15.5px;
+    line-height: 1.75;
+    margin-bottom: 16px;
+}
+
+.tag-container {
+    display: flex;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.tag {
+    background: #eef3eb;
+    color: var(--brand-dark);
+    padding: 8px 18px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 700;
+    border: 1px solid rgba(23, 76, 59, 0.12);
+}
+
+.visi-misi {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 24px;
+    margin-bottom: 60px;
+}
+
+.box-visi {
+    background: var(--brand-dark);
+    color: #ffffff;
+    padding: 44px;
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-lift);
+}
+
+.box-visi span {
+    font-size: 11px;
+    color: var(--accent-lime);
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.box-visi h2 {
+    font-family: var(--font-heading);
+    font-size: 26px;
+    margin-top: 14px;
+    line-height: 1.4;
+}
+
+.box-misi {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    padding: 44px;
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-soft);
+}
+
+.box-misi span {
+    font-size: 11px;
+    color: var(--brand-primary);
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.box-misi ul {
+    margin-top: 18px;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.box-misi ul li {
+    font-size: 14.5px;
+    color: var(--text-secondary);
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+}
+
+.box-misi ul li::before {
+    content: '✓';
+    color: var(--brand-primary);
+    font-weight: 800;
+    background: #eef3eb;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 12px;
+}
+
+.cta-bawah {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: 36px 44px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 60px;
+    box-shadow: var(--shadow-soft);
+}
+
+.cta-bawah h3 {
+    font-family: var(--font-heading);
+    font-size: 22px;
+    color: var(--brand-dark);
+}
+
+.cta-bawah p {
+    font-size: 14.5px;
+    color: var(--text-secondary);
+}
+
+/* 7. MENU PAGE SPECIFIC */
+.menu-header-top h1 {
+    font-family: var(--font-heading);
+    font-size: 42px;
+    color: var(--brand-dark);
+    letter-spacing: -1px;
+}
+
+.menu-kolom-tiga {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    margin-bottom: 60px;
+}
+
+.kolom-header {
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--border-subtle);
+}
+
+.kolom-header h3 {
+    font-family: var(--font-heading);
+    font-size: 20px;
+    color: var(--brand-dark);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.card-menu-item {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    margin-bottom: 16px;
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: var(--shadow-soft);
+    cursor: pointer;
+}
+
+.card-menu-item:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lift);
+    border-color: rgba(23, 76, 59, 0.25);
+}
+
+.card-menu-item img {
+    width: 100%;
+    height: 145px;
+    object-fit: cover;
+}
+
+.card-menu-item .detail {
+    padding: 14px 16px;
+}
+
+.box-catatan {
+    background: #f4f6f1;
+    border: 1px dashed rgba(23, 76, 59, 0.3);
+    padding: 20px;
+    border-radius: var(--radius-md);
+    margin-top: 14px;
+}
+
+.banner-pesan {
+    background: var(--brand-dark);
+    color: #ffffff;
+    padding: 22px 32px;
+    border-radius: var(--radius-lg);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 60px;
+    box-shadow: var(--shadow-lift);
+}
+
+.banner-pesan p {
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.banner-pesan a {
+    color: var(--accent-lime);
+    font-weight: 700;
+}
+
+/* 8. FOOTER */
+.footer {
+    background: var(--brand-dark);
+    color: #ffffff;
+    padding: 44px 0 24px;
+    margin-top: auto;
+}
+
+.footer-atas {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 28px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--font-heading);
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.footer-menu {
+    display: flex;
+    gap: 32px;
+}
+
+.footer-menu a {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.footer-menu a:hover {
+    color: var(--accent-lime);
+}
+
+.footer-alamat {
+    text-align: right;
+    font-size: 13.5px;
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.footer-bawah {
+    padding-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+/* ==========================================================================
+   9. RESPONSIVE DESIGN SYSTEM (MOBILE, TABLET & DESKTOP)
+   Mengikuti pedoman antislop: reflow berkarakter, zero horizontal overflow,
+   dan ukuran tap target ergonomis (minimum 44x44px).
+   ========================================================================== */
+
+/* A. TABLET & MEDIUM DESKTOP (Max-width: 1024px) */
+@media (max-width: 1024px) {
+    .container {
+        padding: 0 20px;
+    }
+
+    .menu-kolom-tiga {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+
+    .pos-workspace-grid {
+        gap: 16px;
+    }
+
+    .pos-order-panel {
+        width: 320px;
+    }
+
+    .pos-menu-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .trx-grid-layout {
+        gap: 16px;
+    }
+
+    .trx-col-right {
+        width: 330px;
+    }
+}
+
+/* B. TABLET PORTRAIT & MOBILE UTAMA (Max-width: 860px) */
+@media (max-width: 860px) {
+
+    /* 1. Global Reset untuk Layar Kecil */
+    html, body {
+        overflow-x: hidden;
+    }
+
+    /* 2. Navbar Halaman Publik */
+    .navbar {
+        height: auto;
+        min-height: 64px;
+        padding: 12px 0;
+        flex-wrap: wrap;
+        gap: 12px;
+        justify-content: space-between;
+    }
+
+    .logo,
+    .footer-logo {
+        font-size: 20px;
+    }
+
+    .logo-icon-svg {
+        width: 34px;
+        height: 34px;
+    }
+
+    .nav-links {
+        order: 3;
+        width: 100%;
+        gap: 6px;
+        justify-content: space-between;
+        padding: 10px 4px 2px;
+        border-top: 1px solid rgba(230, 227, 220, 0.7);
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+    }
+
+    .nav-links::-webkit-scrollbar {
+        display: none;
+    }
+
+    .nav-links a {
+        font-size: 13px;
+        padding: 6px 10px;
+        white-space: nowrap;
+        border-radius: 8px;
+    }
+
+    .btn-login {
+        padding: 8px 16px;
+        font-size: 13px;
+        border-radius: 10px;
+    }
+
+    /* 3. Hero & Content Publik */
+    .hero {
+        flex-direction: column;
+        margin: 18px 0 32px;
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+    }
+
+    .hero-teks {
+        padding: 28px 20px;
+    }
+
+    .hero-teks h1 {
+        font-size: 32px;
+        line-height: 1.25;
+        letter-spacing: -0.5px;
+    }
+
+    .hero-teks p {
+        font-size: 14px;
+        margin-bottom: 22px;
+    }
+
+    .hero-gambar {
+        min-height: 220px;
+        max-height: 280px;
+    }
+
+    .badge-gambar {
+        bottom: 12px;
+        left: 12px;
+        padding: 6px 12px;
+        font-size: 11.5px;
+    }
+
+    .cerita-singkat {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 24px 0;
+        gap: 14px;
+    }
+
+    .cerita-singkat h2 {
+        width: 100%;
+        font-size: 24px;
+        line-height: 1.3;
+    }
+
+    .menu-header-bar {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .menu-header-bar h2 {
+        font-size: 22px;
+    }
+
+    .menu-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .card-produk img {
+        height: 180px;
+    }
+
+    /* 4. Sub-Halaman Publik (Menu, About, Contact) */
+    .menu-kolom-tiga {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        margin-bottom: 36px;
+    }
+
+    .banner-pesan {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 18px 20px;
+        border-radius: var(--radius-md);
+    }
+
+    .about-section {
+        flex-direction: column;
+        margin: 20px 0 36px;
+        gap: 24px;
+    }
+
+    .about-gambar img {
+        height: 240px;
+        border-radius: var(--radius-lg);
+    }
+
+    .about-teks h1 {
+        font-size: 28px;
+    }
+
+    .visi-misi {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        margin-bottom: 36px;
+    }
+
+    .box-visi, .box-misi {
+        padding: 22px 18px;
+        border-radius: var(--radius-md);
+    }
+
+    .cta-bawah {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+        padding: 22px 18px;
+        border-radius: var(--radius-md);
+    }
+
+    .contact-header h1 {
+        font-size: 28px;
+    }
+
+    .contact-utama {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .contact-gambar img {
+        height: 220px;
+    }
+
+    .contact-info-box {
+        padding: 22px 18px;
+        border-radius: var(--radius-md);
+    }
+
+    .tombol-kontak {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .tombol-kontak .btn-utama,
+    .tombol-kontak .btn-outline {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .baris-kartu-bawah {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    /* 5. Footer Publik */
+    .footer {
+        padding: 32px 0 20px;
+    }
+
+    .footer-atas {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+
+    .footer-menu {
+        flex-wrap: wrap;
+        gap: 14px 20px;
+    }
+
+    .footer-alamat {
+        text-align: left;
+    }
+
+    .footer-bawah {
+        flex-direction: column;
+        gap: 8px;
+        font-size: 11.5px;
+    }
+
+    /* 6. POS & ADMIN SYSTEM REFLOW (KASIR, TRANSAKSI, DASHBOARD, KELOLA MENU, KARYAWAN, PROFIL) */
+    body.pos-body,
+    body.dashboard-body,
+    body.kelola-body,
+    body.karyawan-body,
+    body.profil-body,
+    body.transaksi-body {
+        flex-direction: column !important;
+        height: auto !important;
+        min-height: 100vh !important;
+        overflow-x: hidden !important;
+        overflow-y: auto !important;
+    }
+
+    /* Sidebar Bertransformasi Menjadi Header Mobile yang Rapi */
+    .pos-sidebar {
+        width: 100% !important;
+        height: auto !important;
+        position: relative !important;
+        top: 0 !important;
+        padding: 14px 18px !important;
+        border-right: none !important;
+        border-bottom: 1.5px solid rgba(255, 255, 255, 0.12) !important;
+        flex-shrink: 0 !important;
+        box-shadow: 0 4px 16px rgba(18, 56, 44, 0.15) !important;
+    }
+
+    .pos-brand {
+        margin-bottom: 12px !important;
+        font-size: 20px !important;
+        justify-content: space-between !important;
+    }
+
+    /* Navigasi Menu Horizontal Swipe yang Ergonomis */
+    .pos-nav-menu {
+        flex-direction: row !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        gap: 8px !important;
+        padding: 4px 0 8px !important;
+        scrollbar-width: none !important;
+    }
+
+    .pos-nav-menu::-webkit-scrollbar {
+        display: none !important;
+    }
+
+    .pos-nav-item a {
+        white-space: nowrap !important;
+        padding: 9px 14px !important;
+        font-size: 13px !important;
+        border: 1px solid rgba(255, 255, 255, 0.12) !important;
+        border-radius: 12px !important;
+        min-height: 44px !important;
+    }
+
+    .pos-nav-divider {
+        display: none !important;
+    }
+
+    .pos-user-profile {
+        padding-top: 10px !important;
+        margin-top: 8px !important;
+        border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
+        justify-content: space-between !important;
+    }
+
+    /* Main Area Container di Seluruh Sistem */
+    .pos-main-content,
+    .dashboard-main,
+    .kelola-main,
+    .karyawan-main,
+    .profil-main,
+    .trx-main {
+        padding: 18px 16px !important;
+        height: auto !important;
+        overflow: visible !important;
+        max-width: 100% !important;
+        width: 100% !important;
+    }
+
+    /* 7. Halaman Kasir Pemesanan POS (kasir.html) */
+    .pos-top-header {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 10px !important;
+        margin-bottom: 16px !important;
+    }
+
+    .pos-control-bar {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 12px !important;
+        margin-bottom: 16px !important;
+    }
+
+    .category-tabs {
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        padding-bottom: 4px !important;
+        scrollbar-width: none;
+    }
+
+    .category-tabs::-webkit-scrollbar {
+        display: none;
+    }
+
+    .tab-btn {
+        white-space: nowrap !important;
+        flex-shrink: 0 !important;
+        min-height: 44px !important;
+    }
+
+    .search-box {
+        width: 100% !important;
+        min-height: 44px !important;
+    }
+
+    .pos-workspace-grid {
+        flex-direction: column !important;
+        height: auto !important;
+        overflow: visible !important;
+        gap: 20px !important;
+    }
+
+    .pos-catalog-scroll {
+        overflow: visible !important;
+        padding-right: 0 !important;
+    }
+
+    .pos-menu-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 12px !important;
+        padding-bottom: 12px !important;
+    }
+
+    .pos-order-panel {
+        width: 100% !important;
+        position: static !important;
+        max-height: none !important;
+        margin-top: 10px !important;
+        border-radius: 20px !important;
+    }
+
+    /* 8. Halaman Riwayat Transaksi & Struk (transaksi.html) */
+    .trx-header {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 12px !important;
+    }
+
+    .trx-grid-layout {
+        flex-direction: column !important;
+        height: auto !important;
+        overflow: visible !important;
+        gap: 24px !important;
+    }
+
+    .trx-table-wrap {
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        border-radius: 16px !important;
+    }
+
+    .trx-table {
+        min-width: 580px !important;
+    }
+
+    .trx-col-right {
+        width: 100% !important;
+    }
+
+    .thermal-receipt-paper {
+        max-width: 100% !important;
+        width: 100% !important;
+        margin: 0 auto !important;
+    }
+
+    /* 9. Laporan Operasional (dashboard.html) */
+    .dashboard-topbar {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 12px !important;
+    }
+
+    .stats-grid-figma {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 12px !important;
+    }
+
+    .dashboard-content-split {
+        grid-template-columns: 1fr !important;
+        gap: 18px !important;
+    }
+
+    .chart-container-figma {
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        padding-bottom: 6px !important;
+    }
+
+    .dashboard-bottom-grid {
+        grid-template-columns: 1fr !important;
+        gap: 16px !important;
+    }
+
+    /* 10. Kelola Menu (kelola-menu.html) */
+    .top-action-bar {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 12px !important;
+    }
+
+    .filter-controls-row {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 12px !important;
+    }
+
+    .category-filter-pills {
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        padding-bottom: 4px !important;
+    }
+
+    .cat-pill {
+        white-space: nowrap !important;
+        min-height: 44px !important;
+        flex-shrink: 0 !important;
+    }
+
+    .search-box-menu {
+        width: 100% !important;
+        min-width: 100% !important;
+    }
+
+    .menu-table-container {
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+    }
+
+    .menu-table {
+        min-width: 620px !important;
+    }
+
+    /* 11. Laporan Karyawan & Profil (laporan-karyawan.html, profil.html) */
+    .page-header-row {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 12px !important;
+    }
+
+    .card-table-wrap {
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+    }
+
+    .karyawan-table {
+        min-width: 580px !important;
+    }
+
+    .shift-kpi-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 12px !important;
+    }
+
+    .profil-grid-cards {
+        grid-template-columns: 1fr !important;
+        gap: 16px !important;
+    }
+
+    .role-switch-btns {
+        flex-direction: column !important;
+    }
+
+    .btn-switch-role {
+        min-height: 44px !important;
+    }
+}
+
+/* C. MOBILE PORTRAIT / SMALL PHONES (Max-width: 480px) */
+@media (max-width: 480px) {
+    .container {
+        padding: 0 14px;
+    }
+
+    .hero-teks h1 {
+        font-size: 26px;
+    }
+
+    .pos-menu-grid {
+        grid-template-columns: 1fr 1fr !important;
+        gap: 10px !important;
+    }
+
+    .pos-card-item {
+        padding: 10px !important;
+    }
+
+    .pos-card-item img {
+        height: 100px !important;
+    }
+
+    .pos-card-title {
+        font-size: 13px !important;
+    }
+
+    .pos-card-price {
+        font-size: 13.5px !important;
+    }
+
+    .stats-grid-figma {
+        grid-template-columns: 1fr !important;
+    }
+
+    .shift-kpi-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    .modal-card,
+    .locked-card {
+        padding: 20px 16px !important;
+        border-radius: 18px !important;
+        width: 95% !important;
+        margin: auto !important;
+    }
+
+    .modal-header h3 {
+        font-size: 18px !important;
+    }
+}

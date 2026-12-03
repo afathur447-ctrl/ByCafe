@@ -1,0 +1,100 @@
+/* BYCAFE — unified 70:30 login layout (70% visual, 30% form) */
+body.bc-login { min-height:100vh; overflow-x:hidden; background:#fbf9f5; }
+body.bc-login .bc-dust { display:none; }
+body.bc-login .bc-scene {
+  min-height:100vh; height:100vh; padding:0; gap:0; overflow:hidden;
+  display:grid; grid-template-columns:minmax(0, 7fr) minmax(390px, 3fr);
+  align-items:stretch; background:#fbf9f5;
+}
+body.bc-login .bc-scene::before { display:none; }
+body.bc-login .bc-brand { top:34px; left:42px; color:#fff; text-shadow:0 2px 18px rgba(0,0,0,.28); }
+body.bc-login .bc-visual {
+  min-height:100%; display:flex; align-items:flex-end; justify-content:flex-start;
+  padding:0 7% 8%; overflow:hidden;
+  background:linear-gradient(90deg,rgba(8,31,23,.64),rgba(8,31,23,.12)),linear-gradient(0deg,rgba(8,31,23,.72),transparent 65%),url('../images/suasanacafe.jpg') center/cover no-repeat;
+}
+body.bc-login .bc-visual::after { content:'A cozy place for good moments'; color:rgba(255,255,255,.92); font:600 clamp(22px,3vw,42px)/1.2 var(--font-heading,'Outfit',sans-serif); letter-spacing:-.8px; max-width:560px; text-shadow:0 3px 20px rgba(0,0,0,.24); }
+body.bc-login .bc-lamp-wrap { display:none; }
+body.bc-login .bc-form-area {
+  min-width:0; width:100%; min-height:100%; margin:0; padding:34px clamp(24px,2.5vw,48px) 24px;
+  display:flex; flex-direction:column; align-items:stretch; justify-content:center;
+  background:#fbf9f5; overflow-y:auto;
+}
+body.bc-login .bc-form-card {
+  width:100%; max-width:440px; margin:0 auto; padding:30px 0 22px; border-radius:0;
+  background:transparent; box-shadow:none; opacity:1; transform:none; pointer-events:auto;
+}
+body.bc-login .bc-form-card::before { display:none; }
+body.bc-login .bc-card-top { margin-bottom:26px; }
+body.bc-login .bc-form-heading h1 { font-size:clamp(29px,2.3vw,38px); }
+body.bc-login .bc-form-heading p { font-size:13.5px; margin-bottom:24px; }
+body.bc-login .bc-input-wrap input { height:52px; font-size:14px; }
+body.bc-login .bc-submit { height:54px; }
+body.bc-login .bc-copyright { color:#87928b; margin-top:8px; }
+body.bc-login .bc-scene.is-lit::before { opacity:0; }
+
+
+
+/* BRAND ALIGNMENT — match the Landing Page identity across Staff, Owner and Guest login */
+body.bc-login .bc-brand {
+  top: 30px;
+  left: calc(70% + 30px);
+  color: #12382c;
+  text-shadow: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  line-height: 1;
+}
+body.bc-login .bc-brand-mark {
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: #12382c;
+  color: #d5e86c;
+  box-shadow: 0 4px 12px rgba(18, 56, 44, 0.15);
+}
+body.bc-login .bc-brand-mark svg {
+  width: 20px;
+  height: 20px;
+  color: #d5e86c;
+  stroke: #d5e86c;
+}
+body.bc-login .bc-brand > span:last-child { color: #12382c; }
+
+/* Login action uses the same forest-green button as the Landing Page Login button */
+body.bc-login .bc-submit {
+  background: #12382c;
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(18, 56, 44, 0.18);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+body.bc-login .bc-submit:hover {
+  background: #174c3b;
+  filter: none;
+  box-shadow: 0 6px 18px rgba(18, 56, 44, 0.25);
+}
+body.bc-login .bc-submit svg,
+body.bc-login .bc-submit svg * {
+  color: #ffffff;
+  stroke: #ffffff;
+}
+
+@media (max-width: 960px) {
+  body.bc-login .bc-brand {
+    top: 20px;
+    left: 22px;
+    color: #12382c;
+  }
+}
+@media (max-width: 480px) {
+  body.bc-login .bc-brand { font-size: 20px; }
+  body.bc-login .bc-brand-mark { width: 36px; height: 36px; }
+}

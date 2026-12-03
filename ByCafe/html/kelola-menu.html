@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ByCafe - Kelola Menu (Owner)</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/pos-system.css">
+    <style>
+        body.kelola-body {
+            background-color: #f6f4ee;
+            color: #1e2d27;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .pos-sidebar {
+            width: 220px;
+            background-color: #12382c;
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 28px 20px;
+            flex-shrink: 0;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            border-right: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 4px 0 24px rgba(18, 56, 44, 0.12);
+            z-index: 50;
+        }
+
+        .pos-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 22px;
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: -0.5px;
+            margin-bottom: 28px;
+        }
+
+        .pos-brand-icon {
+            width: 36px;
+            height: 36px;
+            background: #d5e86c;
+            color: #12382c;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(213, 232, 108, 0.3);
+        }
+
+        .pos-nav-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            list-style: none;
+        }
+
+        .pos-nav-item a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 11px 14px;
+            border-radius: 12px;
+            font-size: 13.5px;
+            color: #c4d7cb;
+            font-weight: 600;
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .pos-nav-item a svg {
+            width: 18px;
+            height: 18px;
+            stroke-width: 2.2;
+        }
+
+        .pos-nav-item.active a {
+            background-color: #d5e86c;
+            color: #12382c;
+            font-weight: 700;
+            box-shadow: 0 4px 16px rgba(213, 232, 108, 0.25);
+        }
+
+        .pos-nav-item a:hover:not(.active a) {
+            background-color: rgba(255, 255, 255, 0.08);
+            color: #ffffff;
+            transform: translateX(3px);
+        }
+
+        .pos-nav-divider {
+            height: 1px;
+            background: rgba(255, 255, 255, 0.1);
+            margin: 8px 0;
+        }
+
+        .pos-user-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-top: 16px;
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .pos-avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: #d5e86c;
+            color: #12382c;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 14px;
+        }
+
+        .pos-user-info .name {
+            font-size: 13px;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .pos-user-info .role {
+            font-size: 11px;
+            color: #c4d7cb;
+        }
+
+        /* AREA UTAMA KELOLA MENU */
+        .kelola-main {
+            flex: 1;
+            padding: 32px 36px;
+            overflow-y: auto;
+            max-width: 1280px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .top-action-bar {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        @media (min-width: 768px) {
+            .top-action-bar {
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+            }
+        }
+
+        .top-action-bar h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 28px;
+            font-weight: 800;
+            color: #12382c;
+            letter-spacing: -0.5px;
+            margin-bottom: 2px;
+        }
+
+        .top-action-bar p {
+            font-size: 13.5px;
+            color: #586960;
+        }
+
+        .btn-add-menu {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #174c3b;
+            color: #ffffff;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 13.5px;
+            cursor: pointer;
+            box-shadow: 0 4px 14px rgba(23, 76, 59, 0.25);
+            transition: all 0.2s ease;
+        }
+
+        .btn-add-menu:hover {
+            background: #12382c;
+            transform: translateY(-2px);
+        }
+
+        /* Filter Controls */
+        .filter-controls-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            margin-bottom: 20px;
+            background: #ffffff;
+            border: 1px solid #e8e5de;
+            padding: 12px 18px;
+            border-radius: 16px;
+            box-shadow: 0 2px 10px rgba(18, 56, 44, 0.03);
+        }
+
+        .category-filter-pills {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .cat-pill {
+            padding: 7px 14px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 700;
+            border: 1px solid #e6e3dc;
+            background: #fbf9f5;
+            color: #586960;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .cat-pill:hover {
+            border-color: #174c3b;
+            color: #174c3b;
+        }
+
+        .cat-pill.active {
+            background: #174c3b;
+            color: #ffffff;
+            border-color: #174c3b;
+        }
+
+        .search-box-menu {
+            position: relative;
+            min-width: 260px;
+        }
+
+        .search-box-menu input {
+            width: 100%;
+            height: 38px;
+            padding: 8px 14px 8px 36px;
+            border-radius: 10px;
+            border: 1px solid #e0ddd5;
+            background: #faf8f5;
+            font-size: 13px;
+            outline: none;
+        }
+
+        .search-box-menu input:focus {
+            border-color: #174c3b;
+            background: #ffffff;
+        }
+
+        .search-box-menu svg {
+            position: absolute;
+            left: 11px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 16px;
+            height: 16px;
+            color: #88978f;
+        }
+
+        /* Table Kelola Menu Sesuai Figma */
+        .menu-table-container {
+            background: #ffffff;
+            border: 1px solid #e8e5de;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px -2px rgba(18, 56, 44, 0.05);
+        }
+
+        .menu-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 13.5px;
+        }
+
+        .menu-table th {
+            background: #fbf9f5;
+            padding: 14px 18px;
+            font-weight: 700;
+            color: #586960;
+            border-bottom: 1.5px solid #ece8df;
+            font-size: 12.5px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .menu-table td {
+            padding: 14px 18px;
+            border-bottom: 1px solid #f0ede6;
+            vertical-align: middle;
+        }
+
+        .menu-table tr:hover {
+            background: #faf8f4;
+        }
+
+        .item-visual-cell {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .menu-thumb {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            object-fit: cover;
+            border: 1px solid #e6e3dc;
+        }
+
+        .menu-cell-title {
+            font-weight: 700;
+            color: #12382c;
+            font-size: 14px;
+        }
+
+        .menu-cell-desc {
+            font-size: 11.5px;
+            color: #88978f;
+        }
+
+        .badge-cat {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 11.5px;
+            font-weight: 700;
+        }
+
+        .badge-kopi { background: #eef3eb; color: #174c3b; }
+        .badge-nonkopi { background: #fbf0dc; color: #9c6500; }
+        .badge-makanan { background: #fbeee8; color: #a13d17; }
+
+        .price-text {
+            font-family: 'Outfit', sans-serif;
+            font-size: 15px;
+            font-weight: 800;
+            color: #12382c;
+        }
+
+        /* Toggle Switch Stok */
+        .stock-toggle-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .stock-toggle-btn.in-stock {
+            background: #e1ede6;
+            color: #174c3b;
+        }
+
+        .stock-toggle-btn.out-stock {
+            background: #fde8e8;
+            color: #c53030;
+        }
+
+        .action-btns-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-tbl-action {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            background: #fbf9f5;
+            border: 1px solid #e6e3dc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #586960;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-tbl-action:hover {
+            background: #174c3b;
+            color: #ffffff;
+            border-color: #174c3b;
+        }
+
+        /* MODAL TAMBAH MENU */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(18, 56, 44, 0.6);
+            backdrop-filter: blur(6px);
+            z-index: 10000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-card {
+            background: #ffffff;
+            border-radius: 22px;
+            max-width: 520px;
+            width: 100%;
+            padding: 28px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #eeebe3;
+            padding-bottom: 14px;
+        }
+
+        .modal-header h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 20px;
+            font-weight: 800;
+            color: #12382c;
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 12.5px;
+            font-weight: 700;
+            color: #43544c;
+            margin-bottom: 6px;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 9px 12px;
+            border-radius: 10px;
+            border: 1.5px solid #e0ddd5;
+            background: #faf8f5;
+            font-size: 13.5px;
+            outline: none;
+            font-family: inherit;
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            border-color: #174c3b;
+            background: #ffffff;
+        }
+
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 22px;
+            padding-top: 14px;
+            border-top: 1px solid #eeebe3;
+        }
+
+        /* FOTO MENU (upload di modal tambah menu) */
+        #modalTambahMenu .modal-card { max-height: calc(100vh - 40px); overflow-y: auto; } /* form kini lebih tinggi: tetap muat di layar pendek */
+        .foto-upload {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 12px;
+            border: 1.5px dashed #d0ccc3;
+            border-radius: 14px;
+            background: #faf8f5;
+            transition: border-color 0.2s ease, background 0.2s ease;
+        }
+        .foto-upload.drag-over { border-color: #174c3b; background: #f0f5f1; }
+        .foto-preview {
+            flex: 0 0 72px;
+            width: 72px;
+            height: 72px;
+            border-radius: 12px;
+            overflow: hidden;
+            display: grid;
+            place-items: center;
+            background: #eeebe3;
+            color: #88978f;
+            border: 1px solid #e6e3dc;
+        }
+        .foto-preview img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .foto-info { min-width: 0; }
+        .foto-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+        .foto-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 13px;
+            border: 1.5px solid #174c3b;
+            border-radius: 9px;
+            background: #ffffff;
+            color: #174c3b;
+            font-size: 12.5px;
+            font-weight: 700;
+            font-family: inherit;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+        .foto-btn:hover { background: #f0f5f1; }
+        .foto-btn-hapus { border-color: #e0ddd5; color: #a3281b; }
+        .foto-btn-hapus:hover { background: #fdecea; }
+        .foto-hint { margin: 7px 0 0; font-size: 11.5px; line-height: 1.5; color: #88978f; word-break: break-word; }
+    </style>
+    <link rel="stylesheet" href="../css/bycafe-consistency.css">
+    <link rel="stylesheet" href="../css/bycafe-sidebar.css">
+</head>
+<body class="kelola-body">
+
+    <!-- 1. SIDEBAR GLOBAL REUSABLE VIA SIDEBAR.JS -->
+    <aside class="pos-sidebar" id="sidebarContainer"></aside>
+
+    <!-- 2. AREA UTAMA KELOLA MENU -->
+    <main class="kelola-main">
+        
+        <div class="top-action-bar">
+            <div>
+                <h1>Kelola Menu & Stok Produk</h1>
+                <p>Tambah menu baru, perbarui harga, atau ubah status stok menu ByCafe.</p>
+            </div>
+            <button type="button" class="btn-add-menu" onclick="bukaModalTambah()">
+                <i data-lucide="plus" style="width:16px;height:16px;"></i>
+                Tambah Menu Baru
+            </button>
+        </div>
+
+        <!-- Filter & Search Bar -->
+        <div class="filter-controls-row">
+            <div class="category-filter-pills">
+                <button type="button" class="cat-pill active" onclick="filterKategori('semua', this)">Semua (10)</button>
+                <button type="button" class="cat-pill" onclick="filterKategori('kopi', this)">Kopi (3)</button>
+                <button type="button" class="cat-pill" onclick="filterKategori('nonkopi', this)">Non-kopi (3)</button>
+                <button type="button" class="cat-pill" onclick="filterKategori('makanan', this)">Makanan (4)</button>
+            </div>
+            <div class="search-box-menu">
+                <i data-lucide="search" style="width:16px;height:16px;color:#88978f;"></i>
+                <input type="text" id="inputCariMenu" placeholder="Cari nama menu..." oninput="cariMenuTabel(this.value)">
+            </div>
+        </div>
+
+        <!-- Tabel Menu Sesuai Desain Figma -->
+        <div class="menu-table-container">
+            <table class="menu-table" id="tabelMenu">
+                <thead>
+                    <tr>
+                        <th style="width: 320px;">Menu Produk</th>
+                        <th>Kategori</th>
+                        <th>Harga Jual</th>
+                        <th>Status Ketersediaan</th>
+                        <th style="text-align: right;">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="tbodyMenu">
+                    <tr data-kategori="kopi">
+                        <td>
+                            <div class="item-visual-cell">
+                                <img loading="lazy" decoding="async" src="../images/kopisusu.jpg" alt="Kopi Susu Rimbun" class="menu-thumb">
+                                <div>
+                                    <div class="menu-cell-title">Kopi Susu Rimbun</div>
+                                    <div class="menu-cell-desc">Kopi susu, manis dan lembut</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td><span class="badge-cat badge-kopi">Kopi</span></td>
+                        <td><span class="price-text">Rp 24.000</span></td>
+                        <td>
+                            <button type="button" class="stock-toggle-btn in-stock" onclick="toggleStok(this, 'Kopi Susu Rimbun')">
+                                ● Tersedia
+                            </button>
+                        </td>
+                        <td style="text-align: right;">
+                            <div class="action-btns-row" style="justify-content: flex-end;">
+                                <button type="button" class="btn-tbl-action" title="Edit Menu" onclick="tampilkanToast('Fitur edit detail Kopi Susu Rimbun dibuka', 'info')"><i data-lucide="pencil" style="width:14px;height:14px;"></i></button>
+                                <button type="button" class="btn-tbl-action" title="Hapus" onclick="hapusMenu(this, 'Kopi Susu Rimbun')"><i data-lucide="trash-2" style="width:14px;height:14px;"></i></button>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <tr data-kategori="kopi">
+                        <td>
+                            <div class="item-visual-cell">
+                                <img loading="lazy" decoding="async" src="../images/latte-cokelat.jpg" alt="Latte Cokelat" class="menu-thumb">
+                                <div>
+                                    <div class="menu-cell-title">Latte Cokelat</div>
+                                    <div class="menu-cell-desc">Kopi dengan sentuhan cokelat</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td><span class="badge-cat badge-kopi">Kopi</span></td>
+                        <td><span class="price-text">Rp 22.000</span></td>
+                        <td>
+                            <button type="button" class="stock-toggle-btn in-stock" onclick="toggleStok(this, 'Latte Cokelat')">
+                                ● Tersedia
+                            </button>
+                        </td>
+                        <td style="text-align: right;">
+                            <div class="action-btns-row" style="justify-content: flex-end;">
+                                <button type="button" class="btn-tbl-action" title="Edit" onclick="tampilkanToast('Edit Latte Cokelat', 'info')"><i data-lucide="pencil" style="width:14px;height:14px;"></i></button>
+                                <button type="button" class="btn-tbl-action" title="Hapus" onclick="hapusMenu(this, 'Latte Cokelat')"><i data-lucide="trash-2" style="width:14px;height:14px;"></i></button>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <tr data-kategori="kopi">
+                        <td>
+                            <div class="item-visual-cell">
+                                <img loading="lazy" decoding="async" src="../images/iced-latte.jpg" alt="Iced Latte" class="menu-thumb">
+                                <div>
+                                    <div class="menu-cell-title">Iced Latte</div>
+                                    <div class="menu-cell-desc">Espresso, susu, dan es</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td><span class="badge-cat badge-kopi">Kopi</span></td>
+                        <td><span class="price-text">Rp 21.000</span></td>
+                        <td>
+                            <button type="button" class="stock-toggle-btn in-stock" onclick="toggleStok(this, 'Iced Latte')">
+                                ● Tersedia
+                            </button>
+                        </td>
+                        <td style="text-align: right;">
+                            <div class="action-btns-row" style="justify-content: flex-end;">
+                                <button type="button" class="btn-tbl-action" title="Edit" onclick="tampilkanToast('Edit Iced Latte', 'info')"><i data-lucide="pencil" style="width:14px;height:14px;"></i></button>
+                                <button type="button" class="btn-tbl-action" title="Hapus" onclick="hapusMenu(this, 'Iced Latte')"><i data-lucide="trash-2" style="width:14px;height:14px;"></i></button>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <tr data-kategori="nonkopi">
+                        <td>
+                            <div class="item-visual-cell">
+                                <img loading="lazy" decoding="async" src="../images/matcha.jpg" alt="Es Matcha Aren" class="menu-thumb">
+                                <div>
+                                    <div class="menu-cell-title">Es Matcha Aren</div>
+                                    <div class="menu-cell-desc">Matcha dengan manisnya aren</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td><span class="badge-cat badge-nonkopi">Non-kopi</span></td>
+                        <td><span class="price-text">Rp 28.000</span></td>
+                        <td>
+                            <button type="button" class="stock-toggle-btn in-stock" onclick="toggleStok(this, 'Es Matcha Aren')">
+                                ● Tersedia
+                            </button>
+                        </td>
+                        <td style="text-align: right;">
+                            <div class="action-btns-row" style="justify-content: flex-end;">
+                                <button type="button" class="btn-tbl-action" title="Edit" onclick="tampilkanToast('Edit Es Matcha Aren', 'info')"><i data-lucide="pencil" style="width:14px;height:14px;"></i></button>
+                                <button type="button" class="btn-tbl-action" title="Hapus" onclick="hapusMenu(this, 'Es Matcha Aren')"><i data-lucide="trash-2" style="width:14px;height:14px;"></i></button>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <tr data-kategori="nonkopi">
+                        <td>
+                            <div class="item-visual-cell">
+                                <img loading="lazy" decoding="async" src="../images/matcha-latte.jpg" alt="Matcha Latte" class="menu-thumb">
+                                <div>
+                                    <div class="menu-cell-title">Matcha Latte</div>
+                                    <div class="menu-cell-desc">Perpaduan matcha dan susu</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td><span class="badge-cat badge-nonkopi">Non-kopi</span></td>
+                        <td><span class="price-text">Rp 24.000</span></td>
+                        <td>
+                            <button type="button" class="stock-toggle-btn in-stock" onclick="toggleStok(this, 'Matcha Latte')">
+                                ● Tersedia
+                            </button>
+                        </td>
+                        <td style="text-align: right;">
+                            <div class="action-btns-row" style="justify-content: flex-end;">
+                                <button type="button" class="btn-tbl-action" title="Edit" onclick="tampilkanToast('Edit Matcha Latte', 'info')"><i data-lucide="pencil" style="width:14px;height:14px;"></i></button>
+                                <button type="button" class="btn-tbl-action" title="Hapus" onclick="hapusMenu(this, 'Matcha Latte')"><i data-lucide="trash-2" style="width:14px;height:14px;"></i></button>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <tr data-kategori="nonkopi">
+                        <td>
+                            <div class="item-visual-cell">
+                                <img loading="lazy" decoding="async" src="../images/lemon-tea.jpg" alt="Lemon Tea" class="menu-thumb">
+                                <div>
+                                    <div class="menu-cell-title">Lemon Tea</div>
+                                    <div class="menu-cell-desc">Teh segar dengan irisan lemon</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td><span class="badge-cat badge-nonkopi">Non-kopi</span></td>
+                        <td><span class="price-text">Rp 18.000</span></td>
+                        <td>
+                            <button type="button" class="stock-toggle-btn in-stock" onclick="toggleStok(this, 'Lemon Tea')">
+                                ● Tersedia
+                            </button>
+                        </td>
+                        <td style="text-align: right;">
+                            <div class="action-btns-row" style="justify-content: flex-end;">
+                                <button type="button" class="btn-tbl-action" title="Edit" onclick="tampilkanToast('Edit Lemon Tea', 'info')"><i data-lucide="pencil" style="width:14px;height:14px;"></i></button>
+                                <button type="button" class="btn-tbl-action" title="Hapus" onclick="hapusMenu(this, 'Lemon Tea')"><i data-lucide="trash-2" style="width:14px;height:14px;"></i></button>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <tr data-kategori="makanan">
+                        <td>
+                            <div class="item-visual-cell">
+                                <img loading="lazy" decoding="async" src="../images/croissant.jpg" alt="Croissant Almond" class="menu-thumb">
+                                <div>
+                                    <div class="menu-cell-title">Croissant Almond</div>
+                                    <div class="menu-cell-desc">Pastry renyah bertabur almond</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td><span class="badge-cat badge-makanan">Makanan</span></td>
+                        <td><span class="price-text">Rp 26.000</span></td>
+                        <td>
+                            <button type="button" class="stock-toggle-btn in-stock" onclick="toggleStok(this, 'Croissant Almond')">
+                                ● Tersedia
+                            </button>
+                        </td>
+                        <td style="text-align: right;">
+                            <div class="action-btns-row" style="justify-content: flex-end;">
+                                <button type="button" class="btn-tbl-action" title="Edit" onclick="tampilkanToast('Edit Croissant Almond', 'info')"><i data-lucide="pencil" style="width:14px;height:14px;"></i></button>
+                                <button type="button" class="btn-tbl-action" title="Hapus" onclick="hapusMenu(this, 'Croissant Almond')"><i data-lucide="trash-2" style="width:14px;height:14px;"></i></button>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <tr data-kategori="makanan">
+                        <td>
+                            <div class="item-visual-cell">
+                                <img loading="lazy" decoding="async" src="../images/nasi-ayam.jpg" alt="Nasi Ayam Sambal Matah" class="menu-thumb">
+                                <div>
+                                    <div class="menu-cell-title">Nasi Ayam Sambal Matah</div>
+                                    <div class="menu-cell-desc">Sajian gurih dengan sambal segar</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td><span class="badge-cat badge-makanan">Makanan</span></td>
+                        <td><span class="price-text">Rp 38.000</span></td>
+                        <td>
+                            <button type="button" class="stock-toggle-btn in-stock" onclick="toggleStok(this, 'Nasi Ayam Sambal Matah')">
+                                ● Tersedia
+                            </button>
+                        </td>
+                        <td style="text-align: right;">
+                            <div class="action-btns-row" style="justify-content: flex-end;">
+                                <button type="button" class="btn-tbl-action" title="Edit" onclick="tampilkanToast('Edit Nasi Ayam', 'info')"><i data-lucide="pencil" style="width:14px;height:14px;"></i></button>
+                                <button type="button" class="btn-tbl-action" title="Hapus" onclick="hapusMenu(this, 'Nasi Ayam Sambal Matah')"><i data-lucide="trash-2" style="width:14px;height:14px;"></i></button>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <tr data-kategori="makanan">
+                        <td>
+                            <div class="item-visual-cell">
+                                <img loading="lazy" decoding="async" src="../images/croissant-cokelat.jpg" alt="Croissant Cokelat" class="menu-thumb">
+                                <div>
+                                    <div class="menu-cell-title">Croissant Cokelat</div>
+                                    <div class="menu-cell-desc">Pastry berlapis dengan cokelat</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td><span class="badge-cat badge-makanan">Makanan</span></td>
+                        <td><span class="price-text">Rp 25.000</span></td>
+                        <td>
+                            <button type="button" class="stock-toggle-btn in-stock" onclick="toggleStok(this, 'Croissant Cokelat')">
+                                ● Tersedia
+                            </button>
+                        </td>
+                        <td style="text-align: right;">
+                            <div class="action-btns-row" style="justify-content: flex-end;">
+                                <button type="button" class="btn-tbl-action" title="Edit" onclick="tampilkanToast('Edit Croissant Cokelat', 'info')"><i data-lucide="pencil" style="width:14px;height:14px;"></i></button>
+                                <button type="button" class="btn-tbl-action" title="Hapus" onclick="hapusMenu(this, 'Croissant Cokelat')"><i data-lucide="trash-2" style="width:14px;height:14px;"></i></button>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <tr data-kategori="makanan">
+                        <td>
+                            <div class="item-visual-cell">
+                                <img loading="lazy" decoding="async" src="../images/muffin-cokelat.jpg" alt="Muffin Cokelat" class="menu-thumb">
+                                <div>
+                                    <div class="menu-cell-title">Muffin Cokelat</div>
+                                    <div class="menu-cell-desc">Camilan cokelat yang lembut</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td><span class="badge-cat badge-makanan">Makanan</span></td>
+                        <td><span class="price-text">Rp 18.000</span></td>
+                        <td>
+                            <button type="button" class="stock-toggle-btn in-stock" onclick="toggleStok(this, 'Muffin Cokelat')">
+                                ● Tersedia
+                            </button>
+                        </td>
+                        <td style="text-align: right;">
+                            <div class="action-btns-row" style="justify-content: flex-end;">
+                                <button type="button" class="btn-tbl-action" title="Edit" onclick="tampilkanToast('Edit Muffin Cokelat', 'info')"><i data-lucide="pencil" style="width:14px;height:14px;"></i></button>
+                                <button type="button" class="btn-tbl-action" title="Hapus" onclick="hapusMenu(this, 'Muffin Cokelat')"><i data-lucide="trash-2" style="width:14px;height:14px;"></i></button>
+                            </div>
+                        </td>
+                    </tr>
+
+                </tbody>
+            </table>
+        </div>
+
+    </main>
+
+    <!-- MODAL TAMBAH MENU BARU -->
+    <div class="modal-overlay" id="modalTambahMenu">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3>+ Tambah Menu Baru</h3>
+                <button type="button" style="background:none; border:none; cursor:pointer; color:#88978f; display:flex; align-items:center;" onclick="tutupModalTambah()">
+                    <i data-lucide="x" style="width:20px;height:20px;"></i>
+                </button>
+            </div>
+            <form onsubmit="simpanMenuBaru(event)">
+                <div class="form-group">
+                    <label>Foto Menu <span style="font-weight:500; color:#88978f;">(opsional)</span></label>
+                    <div class="foto-upload" id="fotoUploadBox">
+                        <div class="foto-preview" id="fotoPreview"><i data-lucide="image-plus" style="width:24px;height:24px;"></i></div>
+                        <div class="foto-info">
+                            <div class="foto-actions">
+                                <button type="button" class="foto-btn" id="btnPilihFoto"><i data-lucide="upload" style="width:14px;height:14px;"></i><span>Pilih Foto</span></button>
+                                <button type="button" class="foto-btn foto-btn-hapus" id="btnHapusFoto" style="display:none;"><i data-lucide="trash-2" style="width:14px;height:14px;"></i><span>Hapus</span></button>
+                            </div>
+                            <p class="foto-hint" id="fotoHint">JPG, PNG, atau WEBP, maksimal 5 MB. Bisa juga tarik foto ke kotak ini. Tanpa foto, dipakai gambar sesuai kategori.</p>
+                        </div>
+                        <input type="file" id="inputFotoMenu" accept="image/jpeg,image/png,image/webp" hidden>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Nama Menu</label>
+                    <input type="text" id="addNamaMenu" required placeholder="Contoh: Kopi Pandan Aren">
+                </div>
+                <div class="form-group">
+                    <label>Kategori</label>
+                    <select id="addKategori" required>
+                        <option value="kopi">Kopi</option>
+                        <option value="nonkopi">Non-kopi</option>
+                        <option value="makanan">Makanan</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Harga Jual (Rp)</label>
+                    <input type="number" id="addHarga" required placeholder="24000">
+                </div>
+                <div class="form-group">
+                    <label>Deskripsi Singkat</label>
+                    <input type="text" id="addDesc" required placeholder="Contoh: Kopi susu racikan daun pandan wangi">
+                </div>
+                <div class="modal-footer">
+                    <button type="button" style="background:#eeebe3; border:none; padding:10px 16px; border-radius:10px; font-weight:700; cursor:pointer;" onclick="tutupModalTambah()">Batal</button>
+                    <button type="submit" class="btn-add-menu">Simpan Menu</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="../js/interactions.js"></script>
+    <script src="../js/lucide.min.js"></script>
+    <script src="../js/sidebar.js"></script>
+    <!-- Motion stack (GSAP + ScrollTrigger, Lenis, Motion) dimuat async oleh bycafe-motion.js -->
+    <script src="../js/bycafe-motion.js"></script>
+    <script>
+        // Sesi Staf
+        const userRaw = localStorage.getItem('bycafe_user') || localStorage.getItem('bycafe_staff');
+        let user = { role: 'owner', nama: 'Dimas Setiawan' };
+        if (userRaw) {
+            try {
+                user = JSON.parse(userRaw);
+                document.getElementById('staffNameText').innerText = user.nama;
+                document.getElementById('staffRoleText').innerText = user.role === 'owner' ? '👑 Owner / Pengelola' : '☕ Kasir & Barista';
+                document.getElementById('avatarInitial').innerText = user.nama.charAt(0);
+            } catch(e) {}
+        }
+
+        // Toggle Stok Tersedia / Habis
+        function toggleStok(btn, nama) {
+            ByAudio.pop();
+            if (btn.classList.contains('in-stock')) {
+                btn.classList.remove('in-stock');
+                btn.classList.add('out-stock');
+                btn.innerText = '● Habis';
+                tampilkanToast(`Stok "${nama}" ditandai HABIS`, 'info');
+            } else {
+                btn.classList.remove('out-stock');
+                btn.classList.add('in-stock');
+                btn.innerText = '● Tersedia';
+                tampilkanToast(`Stok "${nama}" kembali TERSEDIA`, 'sukses');
+            }
+        }
+
+        // Filter Kategori
+        function filterKategori(kat, btn) {
+            document.querySelectorAll('.cat-pill').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            ByAudio.pop();
+
+            const rows = document.querySelectorAll('#tbodyMenu tr');
+            rows.forEach(r => {
+                if (kat === 'semua' || r.getAttribute('data-kategori') === kat) {
+                    r.style.display = '';
+                } else {
+                    r.style.display = 'none';
+                }
+            });
+        }
+
+        // Live Search Menu
+        function cariMenuTabel(val) {
+            const query = val.toLowerCase().trim();
+            const rows = document.querySelectorAll('#tbodyMenu tr');
+            rows.forEach(r => {
+                const title = r.querySelector('.menu-cell-title').innerText.toLowerCase();
+                if (title.includes(query)) {
+                    r.style.display = '';
+                } else {
+                    r.style.display = 'none';
+                }
+            });
+        }
+
+        // Modal
+        function bukaModalTambah() {
+            ByAudio.pop();
+            document.getElementById('modalTambahMenu').style.display = 'flex';
+        }
+
+        function tutupModalTambah() {
+            document.getElementById('modalTambahMenu').style.display = 'none';
+        }
+
+        // ===== FOTO MENU BARU =====
+        const FOTO_HINT_DEFAULT = 'JPG, PNG, atau WEBP, maksimal 5 MB. Bisa juga tarik foto ke kotak ini. Tanpa foto, dipakai gambar sesuai kategori.';
+        let fotoMenuBaru = '';
+
+        function resetFotoMenu() {
+            fotoMenuBaru = '';
+            document.getElementById('inputFotoMenu').value = '';
+            document.getElementById('fotoPreview').innerHTML = '<i data-lucide="image-plus" style="width:24px;height:24px;"></i>';
+            document.getElementById('fotoHint').textContent = FOTO_HINT_DEFAULT;
+            document.getElementById('btnHapusFoto').style.display = 'none';
+            document.querySelector('#btnPilihFoto span').textContent = 'Pilih Foto';
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function prosesFotoMenu(file) {
+            if (!file) return;
+            if (!/^image\/(jpeg|png|webp)$/.test(file.type)) {
+                tampilkanToast('Format foto harus JPG, PNG, atau WEBP.', 'info');
+                return;
+            }
+            if (file.size > 5 * 1024 * 1024) {
+                tampilkanToast('Ukuran foto maksimal 5 MB.', 'info');
+                return;
+            }
+            const reader = new FileReader();
+            reader.onerror = () => tampilkanToast('Foto tidak bisa dibaca. Coba foto lain.', 'info');
+            reader.onload = () => {
+                const img = new Image();
+                img.onerror = () => tampilkanToast('Foto tidak bisa dibuka. Coba foto lain.', 'info');
+                img.onload = () => {
+                    // perkecil (maks. 800px) supaya ringan, lalu simpan sebagai JPEG
+                    const skala = Math.min(1, 800 / Math.max(img.naturalWidth, img.naturalHeight));
+                    const w = Math.max(1, Math.round(img.naturalWidth * skala));
+                    const h = Math.max(1, Math.round(img.naturalHeight * skala));
+                    const canvas = document.createElement('canvas');
+                    canvas.width = w; canvas.height = h;
+                    const ctx = canvas.getContext('2d');
+                    ctx.fillStyle = '#ffffff';
+                    ctx.fillRect(0, 0, w, h);
+                    ctx.drawImage(img, 0, 0, w, h);
+                    fotoMenuBaru = canvas.toDataURL('image/jpeg', 0.82);
+
+                    const preview = document.getElementById('fotoPreview');
+                    preview.innerHTML = '';
+                    const thumb = document.createElement('img');
+                    thumb.src = fotoMenuBaru; thumb.alt = 'Pratinjau foto menu';
+                    preview.appendChild(thumb);
+                    document.getElementById('fotoHint').textContent = file.name;
+                    document.getElementById('btnHapusFoto').style.display = 'inline-flex';
+                    document.querySelector('#btnPilihFoto span').textContent = 'Ganti Foto';
+                    ByAudio.pop();
+                };
+                img.src = reader.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        (function pasangFotoMenu() {
+            const input = document.getElementById('inputFotoMenu');
+            const box = document.getElementById('fotoUploadBox');
+            document.getElementById('btnPilihFoto').addEventListener('click', () => input.click());
+            document.getElementById('btnHapusFoto').addEventListener('click', resetFotoMenu);
+            input.addEventListener('change', () => prosesFotoMenu(input.files && input.files[0]));
+            ['dragenter', 'dragover'].forEach(ev => box.addEventListener(ev, e => { e.preventDefault(); box.classList.add('drag-over'); }));
+            ['dragleave', 'drop'].forEach(ev => box.addEventListener(ev, e => { e.preventDefault(); box.classList.remove('drag-over'); }));
+            box.addEventListener('drop', e => prosesFotoMenu(e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]));
+        })();
+
+        function simpanMenuBaru(e) {
+            e.preventDefault();
+            const nama = document.getElementById('addNamaMenu').value;
+            const kat = document.getElementById('addKategori').value;
+            const harga = parseInt(document.getElementById('addHarga').value);
+            const desc = document.getElementById('addDesc').value;
+
+            const tbody = document.getElementById('tbodyMenu');
+            const tr = document.createElement('tr');
+            tr.setAttribute('data-kategori', kat);
+            
+            const badgeClass = kat === 'kopi' ? 'badge-kopi' : (kat === 'nonkopi' ? 'badge-nonkopi' : 'badge-makanan');
+            const badgeLabel = kat === 'kopi' ? 'Kopi' : (kat === 'nonkopi' ? 'Non-kopi' : 'Makanan');
+            const imgSrc = fotoMenuBaru || (kat === 'kopi' ? '../images/kopisusu.jpg' : (kat === 'nonkopi' ? '../images/matcha.jpg' : '../images/croissant.jpg'));
+
+            tr.innerHTML = `
+                <td>
+                    <div class="item-visual-cell">
+                        <img loading="lazy" decoding="async" src="${imgSrc}" alt="${nama}" class="menu-thumb">
+                        <div>
+                            <div class="menu-cell-title">${nama}</div>
+                            <div class="menu-cell-desc">${desc}</div>
+                        </div>
+                    </div>
+                </td>
+                <td><span class="badge-cat ${badgeClass}">${badgeLabel}</span></td>
+                <td><span class="price-text">Rp ${harga.toLocaleString('id-ID')}</span></td>
+                <td>
+                    <button type="button" class="stock-toggle-btn in-stock" onclick="toggleStok(this, '${nama}')">
+                        ● Tersedia
+                    </button>
+                </td>
+                <td style="text-align: right;">
+                    <div class="action-btns-row" style="justify-content: flex-end;">
+                        <button type="button" class="btn-tbl-action" title="Edit" onclick="tampilkanToast('Edit ${nama}', 'info')"><i data-lucide="pencil" style="width:14px;height:14px;"></i></button>
+                        <button type="button" class="btn-tbl-action" title="Hapus" onclick="hapusMenu(this, '${nama}')"><i data-lucide="trash-2" style="width:14px;height:14px;"></i></button>
+                    </div>
+                </td>
+            `;
+
+            tbody.prepend(tr);
+            if (window.lucide) lucide.createIcons();
+            tutupModalTambah();
+            ByAudio.success();
+            tampilkanToast(`Menu baru "${nama}" berhasil ditambahkan!`, 'sukses');
+            document.getElementById('addNamaMenu').value = '';
+            document.getElementById('addHarga').value = '';
+            document.getElementById('addDesc').value = '';
+            resetFotoMenu();
+        }
+
+        function hapusMenu(btn, nama) {
+            if (confirm(`Yakin ingin menghapus menu "${nama}"?`)) {
+                btn.closest('tr').remove();
+                ByAudio.pop();
+                tampilkanToast(`Menu "${nama}" telah dihapus`, 'info');
+            }
+        }
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,774 @@
+/* ==========================================================================
+   BYCAFE - SHARED SYSTEM & POS DESIGN SYSTEM (pos-system.css)
+   Digunakan oleh seluruh halaman POS & Admin:
+   - kasir.html, dashboard.html, transaksi.html, kelola-menu.html,
+     laporan-karyawan.html, profil.html
+   ========================================================================== */
+
+:root {
+    --primary: #174c3b;
+    --primary-dark: #12382c;
+    --primary-deep: #0b241c;
+    --primary-light: #eef3eb;
+    --accent-lime: #d5e86c;
+    --accent-lime-hover: #c4d85a;
+    --bg-main: #f6f4ee;
+    --bg-surface: #ffffff;
+    --bg-surface-subtle: #faf8f5;
+    --border-color: #e6e3dc;
+    --border-light: #f0eee8;
+    --text-primary: #1e2d27;
+    --text-secondary: #586960;
+    --text-muted: #88978f;
+    --status-success: #15803d;
+    --status-success-bg: #eef8f2;
+    --status-error: #b91c1c;
+    --status-error-bg: #fef2f2;
+    --status-warning: #b45309;
+    --status-warning-bg: #fef3c7;
+    
+    --sidebar-width: 220px;
+    --sidebar-collapsed-width: 72px;
+    
+    --font-main: 'Plus Jakarta Sans', -apple-system, sans-serif;
+    --font-heading: 'Outfit', sans-serif;
+    
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    --radius-lg: 20px;
+    --radius-xl: 26px;
+    
+    --shadow-sm: 0 2px 6px rgba(18, 56, 44, 0.04);
+    --shadow-md: 0 4px 16px rgba(18, 56, 44, 0.06);
+    --shadow-lg: 0 10px 28px rgba(18, 56, 44, 0.09);
+    --shadow-hover: 0 12px 30px rgba(18, 56, 44, 0.12);
+    --transition-smooth: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* 1. LAYOUT UMUM HALAMAN SISTEM */
+body.pos-system-body,
+body.pos-body,
+body.dashboard-body,
+body.kelola-body,
+body.karyawan-body,
+body.profil-body,
+body.transaksi-body {
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    display: flex;
+    font-family: var(--font-main);
+    overflow-x: hidden;
+}
+
+/* 2. SIDEBAR REUSABLE GLOBAL STANDARISASI (Lebar 220px) */
+.pos-sidebar {
+    width: var(--sidebar-width);
+    background-color: var(--primary-dark);
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 22px 16px;
+    flex-shrink: 0;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 4px 0 24px rgba(18, 56, 44, 0.12);
+    z-index: 50;
+    transition: width 0.28s cubic-bezier(0.16, 1, 0.3, 1), padding 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    box-sizing: border-box;
+}
+
+.pos-sidebar-top {
+    display: flex;
+    flex-direction: column;
+}
+
+.pos-brand-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 22px;
+    gap: 8px;
+}
+
+.pos-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-heading);
+    font-size: 20px;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: -0.5px;
+    text-decoration: none;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.pos-brand-icon {
+    width: 36px;
+    height: 36px;
+    background: var(--accent-lime);
+    color: var(--primary-dark);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(213, 232, 108, 0.3);
+    flex-shrink: 0;
+}
+
+.pos-brand-icon svg,
+.pos-brand-icon .lucide-icon,
+.pos-brand-icon i {
+    width: 20px;
+    height: 20px;
+    stroke-width: 2px;
+}
+
+.btn-sidebar-toggle {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.08);
+    border: none;
+    color: #c4d7cb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    flex-shrink: 0;
+}
+
+.btn-sidebar-toggle:hover {
+    background: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+}
+
+.btn-sidebar-toggle i,
+.btn-sidebar-toggle svg {
+    width: 18px;
+    height: 18px;
+    stroke-width: 2px;
+}
+
+/* Menu Navigasi */
+.pos-nav-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.pos-nav-item a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    font-size: 13px;
+    color: #c4d7cb;
+    font-weight: 600;
+    text-decoration: none;
+    transition: var(--transition-smooth);
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.pos-nav-item a i,
+.pos-nav-item a svg,
+.pos-nav-item a .sidebar-icon {
+    width: 20px;
+    height: 20px;
+    stroke-width: 2px;
+    flex-shrink: 0;
+}
+
+.pos-nav-item.active a {
+    background-color: var(--accent-lime);
+    color: var(--primary-dark);
+    font-weight: 700;
+    box-shadow: 0 4px 14px rgba(213, 232, 108, 0.28);
+}
+
+.pos-nav-item.active a i,
+.pos-nav-item.active a svg {
+    color: var(--primary-dark);
+}
+
+.pos-nav-item a:hover:not(.active a) {
+    background-color: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    transform: translateX(3px);
+}
+
+.pos-nav-divider {
+    height: 1px;
+    background: rgba(255, 255, 255, 0.1);
+    margin: 10px 0;
+}
+
+/* User Profile Badge di Bawah Sidebar */
+.pos-user-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.pos-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #d5e86c;
+    color: #12382c;
+    font-weight: 800;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.pos-user-info {
+    min-width: 0;
+}
+
+.pos-user-info .name {
+    font-size: 13px;
+    font-weight: 700;
+    color: #ffffff;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.pos-user-info .role {
+    font-size: 11px;
+    color: #a3c2b2;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* SIDEBAR COLLAPSED STATE */
+.pos-sidebar.collapsed {
+    width: var(--sidebar-collapsed-width);
+    padding: 22px 10px;
+}
+
+.pos-sidebar.collapsed .brand-text,
+.pos-sidebar.collapsed .nav-text,
+.pos-sidebar.collapsed .pos-user-info {
+    display: none !important;
+}
+
+.pos-sidebar.collapsed .pos-brand-wrapper {
+    justify-content: center;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.pos-sidebar.collapsed .pos-nav-item a {
+    justify-content: center;
+    padding: 12px 0;
+    gap: 0;
+}
+
+.pos-sidebar.collapsed .pos-user-profile {
+    justify-content: center;
+    padding: 8px 0;
+    background: transparent;
+    border: none;
+}
+
+/* MIKROINTERAKSI STATS CARD & TOMBOL */
+.stats-card-figma,
+.pos-card-item,
+.card-panel-figma,
+.shift-kpi-card {
+    transition: var(--transition-smooth);
+}
+
+.stats-card-figma:hover,
+.shift-kpi-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-hover);
+}
+
+button, .btn-action-primary, .btn-action-light, .portal-card-btn {
+    transition: var(--transition-smooth);
+}
+
+button:active, .btn-action-primary:active {
+    transform: scale(0.98);
+}
+
+/* Mobile & Tablet Drawer */
+@media (max-width: 768px) {
+    .pos-sidebar {
+        position: fixed;
+        left: -240px;
+        top: 0;
+        bottom: 0;
+        width: 220px;
+        z-index: 1000;
+        box-shadow: 4px 0 20px rgba(0,0,0,0.3);
+    }
+    
+    .pos-sidebar.open-mobile {
+        left: 0;
+    }
+}
+
+.btn-sidebar-toggle:hover {
+    background: rgba(255, 255, 255, 0.16);
+    color: #d5e86c;
+}
+
+.btn-sidebar-toggle svg,
+.btn-sidebar-toggle .lucide-icon {
+    width: 18px;
+    height: 18px;
+}
+
+/* Nav Menu List */
+.pos-nav-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.pos-nav-item a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    font-size: 13.5px;
+    color: #c4d7cb;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.pos-nav-item a svg,
+.pos-nav-item a .lucide-icon,
+.sidebar-icon {
+    width: 20px;
+    height: 20px;
+    stroke-width: 2;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.pos-nav-item.active a {
+    background-color: #d5e86c;
+    color: #12382c;
+    font-weight: 700;
+    box-shadow: 0 4px 16px rgba(213, 232, 108, 0.25);
+}
+
+.pos-nav-item.active a svg,
+.pos-nav-item.active a .lucide-icon {
+    color: #12382c;
+    stroke: #12382c;
+}
+
+.pos-nav-item a:hover:not(.active a) {
+    background-color: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    transform: translateX(3px);
+}
+
+.pos-nav-divider {
+    height: 1px;
+    background: rgba(255, 255, 255, 0.1);
+    margin: 8px 0;
+    list-style: none;
+}
+
+/* User Profile Badge di Sidebar */
+.pos-user-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    overflow: hidden;
+}
+
+.pos-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #d5e86c;
+    color: #12382c;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 14px;
+    flex-shrink: 0;
+}
+
+.pos-user-info {
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.pos-user-info .name {
+    font-size: 13px;
+    font-weight: 700;
+    color: #ffffff;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.pos-user-info .role {
+    font-size: 11px;
+    color: #c4d7cb;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+/* 3. MODE COLLAPSE SIDEBAR */
+.pos-sidebar.collapsed {
+    width: 72px;
+    padding: 24px 10px;
+}
+
+.pos-sidebar.collapsed .brand-text,
+.pos-sidebar.collapsed .nav-text,
+.pos-sidebar.collapsed .pos-user-info {
+    display: none;
+}
+
+.pos-sidebar.collapsed .pos-brand-wrapper {
+    justify-content: center;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.pos-sidebar.collapsed .pos-nav-item a {
+    justify-content: center;
+    padding: 10px 0;
+    gap: 0;
+}
+
+.pos-sidebar.collapsed .pos-user-profile {
+    justify-content: center;
+    padding-top: 12px;
+}
+
+/* 4. STANDARD ICON SYSTEM (LUCIDE) */
+.lucide-icon {
+    display: inline-block;
+    vertical-align: middle;
+    stroke-width: 2;
+    flex-shrink: 0;
+}
+
+.icon-menu {
+    width: 20px;
+    height: 20px;
+}
+
+.icon-component,
+.icon-action {
+    width: 18px;
+    height: 18px;
+}
+
+.icon-badge {
+    width: 14px;
+    height: 14px;
+}
+
+/* 5. AREA KONTEN UTAMA TERSTANDARISASI */
+.system-main-container,
+.dashboard-main,
+.kelola-main,
+.karyawan-main,
+.profil-main {
+    flex: 1;
+    padding: 32px 36px;
+    overflow-y: auto;
+    max-width: 1320px;
+    margin: 0 auto;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* 6. HEADER HALAMAN SISTEM (UNIFIED) */
+.system-page-header,
+.dashboard-topbar,
+.top-action-bar,
+.page-header-row,
+.trx-header,
+.pos-top-header {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 24px;
+}
+
+@media (min-width: 768px) {
+    .system-page-header,
+    .dashboard-topbar,
+    .top-action-bar,
+    .page-header-row,
+    .trx-header,
+    .pos-top-header {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+}
+
+.system-page-header h1,
+.dashboard-topbar h1,
+.top-action-bar h1,
+.page-header-row h1,
+.trx-header h1,
+.pos-top-header h1 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    color: #12382c;
+    letter-spacing: -0.5px;
+    margin: 0 0 4px 0;
+    line-height: 1.2;
+}
+
+.system-page-header p,
+.dashboard-topbar p,
+.top-action-bar p,
+.page-header-row p,
+.trx-header p,
+.pos-top-header p {
+    font-size: 13.5px;
+    color: #586960;
+    margin: 0;
+    line-height: 1.5;
+}
+
+/* 7. KARTU & PANEL TERSTANDARISASI */
+.panel-card,
+.card-panel-figma,
+.card-table-wrap,
+.menu-table-container {
+    background: #ffffff;
+    border: 1px solid #e8e5de;
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: 0 4px 20px -2px rgba(18, 56, 44, 0.05);
+}
+
+.panel-header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+}
+
+.panel-header-row h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    color: #12382c;
+    margin: 0;
+}
+
+.panel-pill-tag {
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 20px;
+    background: #f0f4ee;
+    color: #174c3b;
+}
+
+/* 8. BUTTON STANDAR SISTEM */
+.btn-system-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #174c3b;
+    color: #ffffff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 12px;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(23, 76, 59, 0.2);
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    min-height: 42px;
+    text-decoration: none;
+}
+
+.btn-system-primary:hover {
+    background: #12382c;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(23, 76, 59, 0.28);
+}
+
+.btn-system-light {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #ffffff;
+    color: #1e2d27;
+    border: 1.5px solid #e6e3dc;
+    padding: 9px 18px;
+    border-radius: 12px;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    min-height: 42px;
+    text-decoration: none;
+}
+
+.btn-system-light:hover {
+    border-color: #174c3b;
+    background: #f4f6f1;
+}
+
+/* 9. TABEL STANDAR */
+.system-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.system-table th {
+    text-align: left;
+    font-size: 11.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: #88978f;
+    padding: 12px 14px;
+    border-bottom: 1.5px solid #f0ede8;
+}
+
+.system-table td {
+    padding: 14px;
+    font-size: 13px;
+    border-bottom: 1px solid #f4f2ec;
+    vertical-align: middle;
+}
+
+.system-table tbody tr:hover {
+    background: #fbf9f5;
+}
+
+/* 10. RESPONSIVE MOBILE UNIFIED */
+@media (max-width: 860px) {
+    body.pos-system-body,
+    body.pos-body,
+    body.dashboard-body,
+    body.kelola-body,
+    body.karyawan-body,
+    body.profil-body,
+    body.transaksi-body {
+        flex-direction: column !important;
+        height: auto !important;
+        min-height: 100vh !important;
+    }
+
+    .pos-sidebar {
+        width: 100% !important;
+        height: auto !important;
+        position: relative !important;
+        top: 0 !important;
+        padding: 14px 18px !important;
+        border-right: none !important;
+        border-bottom: 1.5px solid rgba(255, 255, 255, 0.12) !important;
+        box-shadow: 0 4px 16px rgba(18, 56, 44, 0.15) !important;
+    }
+
+    .pos-sidebar.collapsed {
+        width: 100% !important;
+        padding: 14px 18px !important;
+    }
+
+    .pos-sidebar.collapsed .brand-text,
+    .pos-sidebar.collapsed .nav-text,
+    .pos-sidebar.collapsed .pos-user-info {
+        display: inline-block;
+    }
+
+    .btn-sidebar-toggle {
+        display: none !important;
+    }
+
+    .pos-brand {
+        margin-bottom: 10px !important;
+        font-size: 20px !important;
+    }
+
+    .pos-nav-menu {
+        flex-direction: row !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        gap: 8px !important;
+        padding: 4px 0 8px !important;
+        scrollbar-width: none !important;
+    }
+
+    .pos-nav-menu::-webkit-scrollbar {
+        display: none !important;
+    }
+
+    .pos-nav-item a {
+        white-space: nowrap !important;
+        padding: 9px 14px !important;
+        font-size: 13px !important;
+        border: 1px solid rgba(255, 255, 255, 0.12) !important;
+        border-radius: 12px !important;
+        min-height: 44px !important;
+        display: inline-flex !important;
+    }
+
+    .pos-nav-divider {
+        display: none !important;
+    }
+
+    .pos-user-profile {
+        padding-top: 10px !important;
+        margin-top: 8px !important;
+        border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
+    }
+
+    .system-main-container,
+    .dashboard-main,
+    .kelola-main,
+    .karyawan-main,
+    .profil-main,
+    .trx-main {
+        padding: 18px 16px !important;
+    }
+}

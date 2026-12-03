@@ -1,0 +1,1402 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ByCafe - Kasir & Pemesanan POS</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/pos-system.css">
+    <style>
+        body.pos-body {
+            background-color: #f4f2ec;
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            overflow: hidden;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: #1e2d27;
+        }
+
+        /* 1. SIDEBAR NAVIGASI MINIMALIS */
+        .pos-sidebar {
+            width: 220px;
+            background-color: #12382c;
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 28px 20px;
+            flex-shrink: 0;
+            box-shadow: 4px 0 24px rgba(0, 0, 0, 0.08);
+            z-index: 10;
+        }
+
+        .pos-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 22px;
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: -0.5px;
+            margin-bottom: 32px;
+        }
+
+        .pos-brand-icon {
+            width: 36px;
+            height: 36px;
+            background: #d5e86c;
+            color: #12382c;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(213, 232, 108, 0.3);
+        }
+
+        .pos-brand-icon svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .pos-nav-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            list-style: none;
+        }
+
+        .pos-nav-item a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            border-radius: 12px;
+            font-size: 14px;
+            color: #c4d7cb;
+            font-weight: 600;
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .pos-nav-item a svg {
+            width: 18px;
+            height: 18px;
+            stroke-width: 2.2;
+        }
+
+        .pos-nav-item.active a {
+            background-color: #d5e86c;
+            color: #12382c;
+            font-weight: 700;
+            box-shadow: 0 4px 16px rgba(213, 232, 108, 0.25);
+        }
+
+        .pos-nav-item a:hover:not(.active a) {
+            background-color: rgba(255, 255, 255, 0.08);
+            color: #ffffff;
+            transform: translateX(3px);
+        }
+
+        .pos-user-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-top: 18px;
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .pos-avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: #d5e86c;
+            color: #12382c;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 14px;
+        }
+
+        .pos-user-info .name {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .pos-user-info .role {
+            font-size: 11.5px;
+            color: #c4d7cb;
+        }
+
+        /* 2. AREA UTAMA KASIR */
+        .pos-main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 24px 28px;
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        .pos-top-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .pos-top-header h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 28px;
+            font-weight: 800;
+            color: #12382c;
+            letter-spacing: -0.5px;
+            margin-bottom: 2px;
+        }
+
+        .pos-top-header p {
+            font-size: 13px;
+            color: #586960;
+        }
+
+        .header-quick-stats {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .stat-badge {
+            background: #ffffff;
+            border: 1px solid #e6e3dc;
+            padding: 6px 14px;
+            border-radius: 10px;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: #174c3b;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* 3. BAR FILTER & KONTROL */
+        .pos-control-bar {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .search-box {
+            flex: 1;
+            background-color: #ffffff;
+            border: 1.5px solid #e6e3dc;
+            border-radius: 14px;
+            height: 44px;
+            padding: 0 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.2s ease;
+        }
+
+        .search-box:focus-within {
+            border-color: #174c3b;
+            box-shadow: 0 0 0 3px rgba(23, 76, 59, 0.1);
+        }
+
+        .search-box svg {
+            width: 18px;
+            height: 18px;
+            color: #88978f;
+        }
+
+        .search-box input {
+            width: 100%;
+            border: none;
+            outline: none;
+            font-size: 13.5px;
+            font-family: inherit;
+            color: #1e2d27;
+            background: transparent;
+        }
+
+        .category-tabs {
+            display: flex;
+            gap: 8px;
+        }
+
+        .tab-btn {
+            height: 44px;
+            padding: 0 18px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            border: 1.5px solid #e6e3dc;
+            background-color: #ffffff;
+            color: #586960;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .tab-btn:hover {
+            border-color: #174c3b;
+            color: #174c3b;
+        }
+
+        .tab-btn.active {
+            background-color: #174c3b;
+            color: #ffffff;
+            border-color: #174c3b;
+            box-shadow: 0 4px 14px rgba(23, 76, 59, 0.2);
+        }
+
+        .tab-count {
+            background: rgba(0, 0, 0, 0.08);
+            padding: 2px 7px;
+            border-radius: 20px;
+            font-size: 11px;
+        }
+
+        .tab-btn.active .tab-count {
+            background: #d5e86c;
+            color: #12382c;
+        }
+
+        /* 4. AREA KERJA: KATALOG MENU + PANEL PESANAN */
+        .pos-workspace-grid {
+            flex: 1;
+            display: flex;
+            gap: 24px;
+            overflow: hidden;
+        }
+
+        /* Katalog Menu Grid */
+        .pos-catalog-scroll {
+            flex: 1;
+            overflow-y: auto;
+            padding-right: 8px;
+        }
+
+        .pos-menu-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            padding-bottom: 24px;
+        }
+
+        .pos-card-item {
+            background-color: #ffffff;
+            border: 1.5px solid #e6e3dc;
+            border-radius: 16px;
+            padding: 14px;
+            min-height: 126px;
+            cursor: pointer;
+            transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            position: relative;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+        }
+
+        .pos-card-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 24px rgba(18, 56, 44, 0.1);
+            border-color: #174c3b;
+        }
+
+        /* Kartu menu kasir dibuat berbasis teks agar tidak memuat foto produk. */
+        .pos-card-badge {
+            align-self: flex-start;
+            background: #edf3e9;
+            color: #174c3b;
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .pos-card-category {
+            font-size: 10.5px;
+            font-weight: 800;
+            color: #174c3b;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+
+        .pos-card-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 15px;
+            font-weight: 700;
+            color: #1e2d27;
+            line-height: 1.3;
+        }
+
+        .pos-card-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+            padding-top: 6px;
+        }
+
+        .pos-card-price {
+            font-size: 15px;
+            font-weight: 800;
+            color: #174c3b;
+        }
+
+        .btn-add-mini {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            background: #eef3eb;
+            color: #174c3b;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            font-weight: bold;
+            transition: all 0.15s ease;
+        }
+
+        .pos-card-item:hover .btn-add-mini {
+            background: #174c3b;
+            color: #ffffff;
+        }
+
+        /* 5. PANEL PESANAN / CART (KANAN) */
+        .pos-order-panel {
+            width: 360px;
+            background-color: #ffffff;
+            border: 1.5px solid #e6e3dc;
+            border-radius: 24px;
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.05);
+            flex-shrink: 0;
+            position: relative;
+        }
+
+        .order-panel-header {
+            padding-bottom: 14px;
+            border-bottom: 1.5px solid #f0ede8;
+            margin-bottom: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .order-panel-header h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 18px;
+            font-weight: 800;
+            color: #12382c;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .order-mode-toggle {
+            display: flex;
+            background: #f4f2ec;
+            padding: 3px;
+            border-radius: 10px;
+        }
+
+        .mode-chip {
+            padding: 5px 12px;
+            border-radius: 7px;
+            font-size: 12px;
+            font-weight: 700;
+            border: none;
+            background: transparent;
+            color: #586960;
+            cursor: pointer;
+        }
+
+        .mode-chip.active {
+            background: #ffffff;
+            color: #12382c;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+        }
+
+        .order-items-list {
+            flex: 1;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            padding-right: 6px;
+            max-height: 280px;
+        }
+
+        .order-item-row {
+            background: #fbf9f5;
+            border: 1px solid #e6e3dc;
+            border-radius: 12px;
+            padding: 10px 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.2s ease;
+        }
+
+        .order-item-info .item-name {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: #1e2d27;
+            margin-bottom: 2px;
+        }
+
+        .order-item-modifier {
+            font-size: 11px;
+            color: #88978f;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .order-qty-control {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .qty-btn {
+            width: 26px;
+            height: 26px;
+            border-radius: 7px;
+            border: 1px solid #d0ccc3;
+            background-color: #ffffff;
+            cursor: pointer;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            color: #12382c;
+            transition: all 0.15s ease;
+        }
+
+        .qty-btn:hover {
+            background-color: #d5e86c;
+            border-color: #d5e86c;
+        }
+
+        .order-item-price {
+            font-size: 13.5px;
+            font-weight: 800;
+            color: #174c3b;
+            min-width: 65px;
+            text-align: right;
+        }
+
+        /* Ringkasan Biaya */
+        .order-calc-section {
+            border-top: 1.5px solid #f0ede8;
+            padding-top: 14px;
+            margin-top: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            font-size: 13px;
+        }
+
+        .calc-row {
+            display: flex;
+            justify-content: space-between;
+            color: #586960;
+        }
+
+        .calc-row.total-row {
+            color: #12382c;
+            font-family: 'Outfit', sans-serif;
+            font-size: 18px;
+            font-weight: 800;
+            padding-top: 8px;
+            border-top: 1.5px dashed #d0ccc3;
+        }
+
+        .order-actions {
+            margin-top: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .btn-pay-order {
+            width: 100%;
+            height: 48px;
+            background-color: #174c3b;
+            border: none;
+            border-radius: 14px;
+            font-weight: 700;
+            color: #ffffff;
+            font-size: 14.5px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 4px 16px rgba(23, 76, 59, 0.25);
+            transition: all 0.2s ease;
+        }
+
+        .btn-pay-order:hover {
+            background-color: #12382c;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(23, 76, 59, 0.35);
+        }
+
+        .btn-clear-cart {
+            background: transparent;
+            border: none;
+            color: #88978f;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: center;
+            padding: 4px;
+        }
+
+        .btn-clear-cart:hover {
+            color: #d9534f;
+        }
+
+        /* 6. MODAL SIMULATOR PEMBAYARAN */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(18, 56, 44, 0.6);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .payment-modal {
+            background: #ffffff;
+            width: 100%;
+            max-width: 480px;
+            border-radius: 24px;
+            padding: 32px;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.25);
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            animation: modalPop 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes modalPop {
+            0% { transform: scale(0.92); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 22px;
+            font-weight: 800;
+            color: #12382c;
+        }
+
+        .payment-methods-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .pay-method-card {
+            border: 2px solid #e6e3dc;
+            border-radius: 14px;
+            padding: 14px 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .pay-method-card.active {
+            border-color: #174c3b;
+            background: #eef3eb;
+            color: #174c3b;
+            font-weight: 700;
+        }
+
+        .qris-box {
+            background: #fbf9f5;
+            border: 2px dashed #174c3b;
+            border-radius: 16px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .qris-code-visual {
+            width: 160px;
+            height: 160px;
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+
+        .qris-code-visual svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .btn-confirm-pay {
+            width: 100%;
+            height: 48px;
+            background: #174c3b;
+            color: #ffffff;
+            border: none;
+            border-radius: 14px;
+            font-weight: 700;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .btn-confirm-pay:hover {
+            background: #12382c;
+        }
+    </style>
+    <link rel="stylesheet" href="../css/bycafe-consistency.css">
+    <link rel="stylesheet" href="../css/bycafe-sidebar.css">
+</head>
+<body class="pos-body">
+
+    <!-- 1. SIDEBAR GLOBAL REUSABLE VIA SIDEBAR.JS -->
+    <aside class="pos-sidebar" id="sidebarContainer"></aside>
+
+    <!-- 2. AREA UTAMA KASIR -->
+    <main class="pos-main-content">
+        
+        <div class="pos-top-header">
+            <div>
+                <h1>Kasir Pemesanan</h1>
+                <p id="currentDateText">Selasa, 17 November • Shift Pagi</p>
+            </div>
+        </div>
+
+        <!-- Filter & Search Bar -->
+        <div class="pos-control-bar">
+            <div class="search-box">
+                <i data-lucide="search" class="icon-component" style="color:#88978f;"></i>
+                <input type="text" id="searchInput" placeholder="Cari menu kopi, makanan, atau snack..." onkeyup="filterMenu()">
+            </div>
+
+            <div class="category-tabs">
+                <button type="button" class="tab-btn active" onclick="setCategory('semua', this)">
+                    Semua <span class="tab-count">9</span>
+                </button>
+                <button type="button" class="tab-btn" onclick="setCategory('kopi', this)">
+                    Kopi <span class="tab-count">3</span>
+                </button>
+                <button type="button" class="tab-btn" onclick="setCategory('non-kopi', this)">
+                    Non-kopi <span class="tab-count">3</span>
+                </button>
+                <button type="button" class="tab-btn" onclick="setCategory('makanan', this)">
+                    Makanan <span class="tab-count">3</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Katalog & Keranjang -->
+        <div class="pos-workspace-grid">
+            
+            <div class="pos-catalog-scroll">
+                <div class="pos-menu-grid" id="menuCatalog">
+                    
+                    <!-- 1. Kopi Susu Rimbun -->
+                    <div class="pos-card-item" data-cat="kopi" onclick="addToCart('Kopi Susu Rimbun', 24000, 'Aren • Normal Ice')">
+                        <span class="pos-card-badge">Best Seller</span>
+                        <span class="pos-card-category">Kopi</span>
+                        <div class="pos-card-title">Kopi Susu Rimbun</div>
+                        <div class="pos-card-bottom">
+                            <span class="pos-card-price">Rp24.000</span>
+                            <button class="btn-add-mini">+</button>
+                        </div>
+                    </div>
+
+                    <!-- 2. Es Matcha Aren -->
+                    <div class="pos-card-item" data-cat="non-kopi" onclick="addToCart('Es Matcha Aren', 28000, 'Fresh Milk • Less Ice')">
+                        <span class="pos-card-badge">Signature</span>
+                        <span class="pos-card-category">Non-kopi</span>
+                        <div class="pos-card-title">Es Matcha Aren</div>
+                        <div class="pos-card-bottom">
+                            <span class="pos-card-price">Rp28.000</span>
+                            <button class="btn-add-mini">+</button>
+                        </div>
+                    </div>
+
+                    <!-- 3. Croissant Almond -->
+                    <div class="pos-card-item" data-cat="makanan" onclick="addToCart('Croissant Almond', 26000, 'Hangat')">
+                        <span class="pos-card-badge">Fresh Baked</span>
+                        <span class="pos-card-category">Makanan</span>
+                        <div class="pos-card-title">Croissant Almond</div>
+                        <div class="pos-card-bottom">
+                            <span class="pos-card-price">Rp26.000</span>
+                            <button class="btn-add-mini">+</button>
+                        </div>
+                    </div>
+
+                    <!-- 4. Nasi Ayam Sambal Matah -->
+                    <div class="pos-card-item" data-cat="makanan" onclick="addToCart('Nasi Ayam Sambal Matah', 38000, 'Pedas Sedang')">
+                        <span class="pos-card-category">Makanan</span>
+                        <div class="pos-card-title">Nasi Ayam Sambal Matah</div>
+                        <div class="pos-card-bottom">
+                            <span class="pos-card-price">Rp38.000</span>
+                            <button class="btn-add-mini">+</button>
+                        </div>
+                    </div>
+
+                    <!-- 5. Latte Cokelat -->
+                    <div class="pos-card-item" data-cat="kopi" onclick="addToCart('Latte Cokelat', 22000, 'Hot')">
+                        <span class="pos-card-category">Kopi</span>
+                        <div class="pos-card-title">Latte Cokelat</div>
+                        <div class="pos-card-bottom">
+                            <span class="pos-card-price">Rp22.000</span>
+                            <button class="btn-add-mini">+</button>
+                        </div>
+                    </div>
+
+                    <!-- 6. Matcha Latte -->
+                    <div class="pos-card-item" data-cat="non-kopi" onclick="addToCart('Matcha Latte', 24000, 'Normal Ice')">
+                        <span class="pos-card-category">Non-kopi</span>
+                        <div class="pos-card-title">Matcha Latte</div>
+                        <div class="pos-card-bottom">
+                            <span class="pos-card-price">Rp24.000</span>
+                            <button class="btn-add-mini">+</button>
+                        </div>
+                    </div>
+
+                    <!-- 7. Croissant Cokelat -->
+                    <div class="pos-card-item" data-cat="makanan" onclick="addToCart('Croissant Cokelat', 25000, 'Hangat')">
+                        <span class="pos-card-category">Makanan</span>
+                        <div class="pos-card-title">Croissant Cokelat</div>
+                        <div class="pos-card-bottom">
+                            <span class="pos-card-price">Rp25.000</span>
+                            <button class="btn-add-mini">+</button>
+                        </div>
+                    </div>
+
+                    <!-- 8. Iced Latte -->
+                    <div class="pos-card-item" data-cat="kopi" onclick="addToCart('Iced Latte', 21000, 'No Sugar')">
+                        <span class="pos-card-category">Kopi</span>
+                        <div class="pos-card-title">Iced Latte</div>
+                        <div class="pos-card-bottom">
+                            <span class="pos-card-price">Rp21.000</span>
+                            <button class="btn-add-mini">+</button>
+                        </div>
+                    </div>
+
+                    <!-- 9. Lemon Tea -->
+                    <div class="pos-card-item" data-cat="non-kopi" onclick="addToCart('Lemon Tea', 18000, 'Segar')">
+                        <span class="pos-card-category">Non-kopi</span>
+                        <div class="pos-card-title">Lemon Tea</div>
+                        <div class="pos-card-bottom">
+                            <span class="pos-card-price">Rp18.000</span>
+                            <button class="btn-add-mini">+</button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Panel Pesanan / Keranjang -->
+            <div class="pos-order-panel">
+                <div>
+                    <div class="order-panel-header">
+                        <h2>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+                            Pesanan #A-104
+                        </h2>
+                        <div class="order-mode-toggle">
+                            <button type="button" class="mode-chip active" onclick="setMode('Dine-in', this)">Dine-in</button>
+                            <button type="button" class="mode-chip" onclick="setMode('Takeaway', this)">Bungkus</button>
+                        </div>
+                    </div>
+
+                    <div class="order-items-list" id="orderItemsList">
+                        <!-- Item dirender via JS -->
+                    </div>
+                </div>
+
+                <div>
+                    <div class="order-calc-section">
+                        <div class="calc-row">
+                            <span>Subtotal</span>
+                            <span id="txtSubtotal">Rp0</span>
+                        </div>
+                        <div class="calc-row">
+                            <span>Pajak Resto 10%</span>
+                            <span id="txtPajak">Rp0</span>
+                        </div>
+                        <div class="calc-row total-row">
+                            <span>Total Bayar</span>
+                            <span id="txtTotal">Rp0</span>
+                        </div>
+                    </div>
+
+                    <div class="order-actions">
+                        <button type="button" class="btn-pay-order" onclick="bukaModalBayar()">
+                            Lanjut Pembayaran
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                        </button>
+                        <button type="button" class="btn-clear-cart" onclick="kosongkanKeranjang()">Kosongkan Pesanan</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- 3. MODAL CHECKOUT & PEMBAYARAN PROFESIONAL -->
+    <div class="modal-overlay" id="paymentModal">
+        <div class="payment-modal" style="max-width: 520px; max-height: 90vh; overflow-y: auto;">
+            <div class="modal-header">
+                <div>
+                    <h3 style="margin:0;">Selesaikan Pembayaran</h3>
+                    <p style="font-size:12.5px; color:#586960; margin:2px 0 0;">Periksa rincian pesanan dan pilih metode pembayaran</p>
+                </div>
+                <button type="button" onclick="tutupModalBayar()" style="background:none; border:none; font-size:22px; cursor:pointer; color:#88978f;">✕</button>
+            </div>
+
+            <!-- Ringkasan Rinci Pesanan -->
+            <div style="background:#faf8f5; border:1px solid #eeebe3; border-radius:14px; padding:14px;">
+                <div style="font-size:12px; font-weight:800; color:#12382c; margin-bottom:8px; text-transform:uppercase; letter-spacing:0.5px;">Ringkasan Pesanan</div>
+                <div id="modalOrderSummaryList" style="display:flex; flex-direction:column; gap:6px; max-height:120px; overflow-y:auto; font-size:12.5px;">
+                    <!-- Diisi JS -->
+                </div>
+                <div style="border-top:1px dashed #e6e3dc; margin-top:10px; padding-top:8px;">
+                    <div style="display:flex; justify-content:space-between; font-size:12.5px; color:#586960;">
+                        <span>Subtotal</span>
+                        <span id="modalSubtotalText">Rp 0</span>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; font-size:12.5px; color:#586960; margin-top:2px;">
+                        <span>Pajak Resto (PB1 10%)</span>
+                        <span id="modalTaxText">Rp 0</span>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; font-size:16px; font-weight:800; color:#12382c; margin-top:6px; padding-top:6px; border-top:1px solid #eeebe3;">
+                        <span>Total Tagihan</span>
+                        <span id="modalTotalPay" style="color:#174c3b;">Rp 0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pilihan Metode Pembayaran -->
+            <div>
+                <p style="font-size:12.5px; font-weight:700; color:#1e2d27; margin-bottom:8px;">Metode Pembayaran</p>
+                <div class="payment-methods-grid">
+                    <div class="pay-method-card active" id="tabPayCash" onclick="pilihMetode('Tunai', this)">
+                        <i data-lucide="banknote" style="width:20px;height:20px;"></i>
+                        <span>Tunai (Cash)</span>
+                    </div>
+                    <div class="pay-method-card" id="tabPayQris" onclick="pilihMetode('QRIS', this)">
+                        <i data-lucide="qr-code" style="width:20px;height:20px;"></i>
+                        <span>QRIS (Simulasi)</span>
+                    </div>
+                    <div class="pay-method-card" id="tabPayDebit" onclick="pilihMetode('Debit', this)">
+                        <i data-lucide="credit-card" style="width:20px;height:20px;"></i>
+                        <span>Debit / EDC</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- View Metode 1: Tunai (Cash) -->
+            <div id="methodViewCash" style="display:block;">
+                <div style="margin-bottom:10px;">
+                    <label style="font-size:12px; font-weight:700; color:#1e2d27; display:block; margin-bottom:4px;">Uang Diterima (Rp)</label>
+                    <input type="number" id="inputCashReceived" placeholder="Ketik nominal uang diterima..." oninput="hitungKembalian()" style="width:100%; padding:10px 14px; border:1.5px solid #e6e3dc; border-radius:12px; font-size:15px; font-weight:700; box-sizing:border-box;">
+                </div>
+
+                <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+                    <button type="button" class="btn-action-light" style="padding:6px 12px; font-size:12px; border-radius:8px;" onclick="setNominalCepat('pas')">Uang Pas</button>
+                    <button type="button" class="btn-action-light" style="padding:6px 12px; font-size:12px; border-radius:8px;" onclick="setNominalCepat(50000)">Rp 50.000</button>
+                    <button type="button" class="btn-action-light" style="padding:6px 12px; font-size:12px; border-radius:8px;" onclick="setNominalCepat(100000)">Rp 100.000</button>
+                    <button type="button" class="btn-action-light" style="padding:6px 12px; font-size:12px; border-radius:8px;" onclick="setNominalCepat(200000)">Rp 200.000</button>
+                </div>
+
+                <div id="cashChangeDisplay" style="padding:10px 14px; background:#eef3eb; border-radius:12px; font-size:13px; font-weight:700; color:#174c3b; display:flex; justify-content:space-between;">
+                    <span>Kembalian:</span>
+                    <span id="cashChangeVal">Rp 0</span>
+                </div>
+            </div>
+
+            <!-- View Metode 2: QRIS Dinamis -->
+            <div id="methodViewQris" style="display:none;">
+                <div class="qris-box">
+                    <div style="font-size:12px; font-weight:700; color:#174c3b; display:flex; align-items:center; gap:6px;">
+                        <span style="display:inline-block; width:8px; height:8px; border-radius:50%; background:#15803d;"></span>
+                        Pratinjau QRIS — Mode Demonstrasi
+                    </div>
+                    <div class="qris-code-visual" style="width:180px; height:180px;">
+                        <img loading="lazy" decoding="async" id="dynamicQrisImg" src="../images/barcode.svg" alt="Dynamic QRIS ByCafe" style="width:100%; height:100%; object-fit:contain;">
+                    </div>
+                    <div style="text-align:center;">
+                        <div style="font-size:18px; font-weight:800; color:#12382c;" id="qrisTotalPay">Rp 0</div>
+                        <div style="font-size:11.5px; color:#88978f; margin-top:2px;">QR pada project ini adalah contoh visual, belum terhubung ke penyedia pembayaran.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- View Metode 3: Debit / EDC -->
+            <div id="methodViewDebit" style="display:none;">
+                <p class="payment-demo-note">Pembayaran EDC pada versi ini masih berupa simulasi dan belum terhubung ke mesin bank.</p>
+                <div style="background:#faf8f5; border:1px solid #e6e3dc; border-radius:14px; padding:14px;">
+                    <label style="font-size:12px; font-weight:700; display:block; margin-bottom:4px;">Pilih Mesin EDC / Bank</label>
+                    <select id="edcBankSelect" style="width:100%; padding:9px 12px; border-radius:10px; border:1.5px solid #e6e3dc; font-weight:700; font-size:13px; margin-bottom:10px;">
+                        <option value="BCA">EDC BCA (Chip / Contactless)</option>
+                        <option value="Mandiri">EDC Mandiri</option>
+                        <option value="BRI">EDC BRI</option>
+                        <option value="BNI">EDC BNI</option>
+                    </select>
+
+                    <label style="font-size:12px; font-weight:700; display:block; margin-bottom:4px;">No. Referensi / 4 Digit Kartu</label>
+                    <input type="text" id="edcRefNumber" placeholder="Contoh: 4182 (Opsional)" style="width:100%; padding:9px 12px; border-radius:10px; border:1.5px solid #e6e3dc; font-size:13px; box-sizing:border-box;">
+                </div>
+            </div>
+
+            <button type="button" class="btn-confirm-pay" id="btnConfirmPay" onclick="selesaikanTransaksi()">
+                Konfirmasi Pembayaran Diterima ✓
+            </button>
+        </div>
+    </div>
+
+    <!-- 4. MODAL POPUP PEMBAYARAN BERHASIL (SUCCESS MODAL) -->
+    <div class="modal-overlay" id="successPaymentModal">
+        <div class="payment-modal" style="max-width: 440px; text-align: center; align-items: center;">
+            <div style="width:64px; height:64px; border-radius:50%; background:#d5e86c; color:#12382c; display:flex; align-items:center; justify-content:center; box-shadow:0 8px 24px rgba(213,232,108,0.4); margin-bottom:4px;">
+                <i data-lucide="check" style="width:36px;height:36px; stroke-width:3px;"></i>
+            </div>
+
+            <h3 style="font-family:'Outfit',sans-serif; font-size:22px; font-weight:800; color:#12382c; margin:0;">Pembayaran Berhasil!</h3>
+            <p style="font-size:13px; color:#586960; margin:0 0 12px;">Transaksi telah berhasil dicatat ke dalam pembukuan kasir gerai.</p>
+
+            <div style="width:100%; background:#faf8f5; border:1px solid #e6e3dc; border-radius:16px; padding:16px; font-size:13px; text-align:left; box-sizing:border-box;">
+                <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+                    <span style="color:#88978f;">ID Transaksi</span>
+                    <strong id="succTrxId">#TRX-000000</strong>
+                </div>
+                <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+                    <span style="color:#88978f;">Waktu</span>
+                    <span id="succTime">18 Nov 2026</span>
+                </div>
+                <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+                    <span style="color:#88978f;">Metode Pembayaran</span>
+                    <strong id="succMethod" style="color:#174c3b;">QRIS</strong>
+                </div>
+                <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+                    <span style="color:#88978f;">Total Pembayaran</span>
+                    <strong id="succTotal" style="font-size:15px; color:#12382c;">Rp 0</strong>
+                </div>
+                <div id="succChangeRow" style="display:none; justify-content:space-between; margin-bottom:6px; color:#15803d; font-weight:700;">
+                    <span>Kembalian</span>
+                    <span id="succChangeVal">Rp 0</span>
+                </div>
+            </div>
+
+            <div style="display:flex; gap:10px; width:100%; margin-top:8px;">
+                <button type="button" class="btn-action-primary" style="flex:1; padding:12px; justify-content:center;" onclick="cetakStrukSekarang()">
+                    <i data-lucide="printer" style="width:16px;height:16px;"></i>
+                    Cetak Struk Termal
+                </button>
+                <button type="button" class="btn-action-light" style="flex:1; padding:12px; justify-content:center;" onclick="tutupSuccessModal()">
+                    <i data-lucide="plus-circle" style="width:16px;height:16px;"></i>
+                    Pesanan Baru
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/interactions.js"></script>
+    <script src="../js/lucide.min.js"></script>
+    <script src="../js/sidebar.js"></script>
+    <!-- Motion stack (GSAP + ScrollTrigger, Lenis, Motion) dimuat async oleh bycafe-motion.js -->
+    <script src="../js/bycafe-motion.js"></script>
+    <script>
+        // Ambil data user & role dari login
+        const savedUser = localStorage.getItem('bycafe_user') || localStorage.getItem('bycafe_staff');
+        if (savedUser) {
+            try {
+                const s = JSON.parse(savedUser);
+                document.getElementById('staffNameText').innerText = s.nama;
+                document.getElementById('staffRoleText').innerText = s.role === 'owner' ? '👑 Owner / Pengelola' : '☕ Kasir & Barista';
+                document.getElementById('avatarInitial').innerText = s.nama.charAt(0);
+
+                // Jika Kasir / Barista, sembunyikan fitur khusus Owner sesuai Figma
+                if (s.role !== 'owner') {
+                    const km = document.getElementById('navKelolaMenu');
+                    const lo = document.getElementById('navLaporanOperasional');
+                    if (km) km.style.display = 'none';
+                    if (lo) lo.style.display = 'none';
+                }
+            } catch(e) {}
+        }
+
+        // Tanggal dinamis
+        const now = new Date();
+        const hari = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'][now.getDay()];
+        const bulan = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'][now.getMonth()];
+        document.getElementById('currentDateText').innerText = `${hari}, ${now.getDate()} ${bulan} • Shift Pagi`;
+
+        // Keranjang Default
+        let cart = JSON.parse(localStorage.getItem('bycafe_cart') || 'null') || [
+            { name: "Kopi Susu Rimbun", price: 24000, qty: 2, note: "Aren • Normal Ice" },
+            { name: "Croissant Almond", price: 26000, qty: 1, note: "Hangat" }
+        ];
+
+        let selectedMethod = "QRIS";
+        let orderMode = "Dine-in";
+
+        function renderCart() {
+            const list = document.getElementById('orderItemsList');
+            list.innerHTML = "";
+            let subtotal = 0;
+
+            if (cart.length === 0) {
+                list.innerHTML = `
+                    <div style="text-align:center; padding:32px 10px; color:#88978f;">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="margin-bottom:8px; opacity:0.6;"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+                        <p style="font-size:13px; font-weight:600;">Keranjang Masih Kosong</p>
+                        <p style="font-size:11.5px;">Klik menu di sebelah kiri untuk menambahkan pesanan.</p>
+                    </div>
+                `;
+            }
+
+            cart.forEach((item, index) => {
+                const totalItem = item.price * item.qty;
+                subtotal += totalItem;
+
+                const row = document.createElement('div');
+                row.className = 'order-item-row';
+                row.innerHTML = `
+                    <div class="order-item-info">
+                        <div class="item-name">${item.name}</div>
+                        <div class="order-item-modifier">${item.note || 'Reguler'}</div>
+                    </div>
+                    <div class="order-qty-control">
+                        <button class="qty-btn" onclick="updateQty(${index}, -1)">−</button>
+                        <span style="font-size:13px; font-weight:700; min-width:16px; text-align:center;">${item.qty}</span>
+                        <button class="qty-btn" onclick="updateQty(${index}, 1)">+</button>
+                    </div>
+                    <div class="order-item-price">Rp${totalItem.toLocaleString('id-ID')}</div>
+                `;
+                list.appendChild(row);
+            });
+
+            const pajak = subtotal * 0.1;
+            const total = subtotal + pajak;
+
+            document.getElementById('txtSubtotal').innerText = "Rp" + subtotal.toLocaleString('id-ID');
+            document.getElementById('txtPajak').innerText = "Rp" + Math.round(pajak).toLocaleString('id-ID');
+            document.getElementById('txtTotal').innerText = "Rp" + Math.round(total).toLocaleString('id-ID');
+            document.getElementById('modalTotalPay').innerText = "Rp" + Math.round(total).toLocaleString('id-ID');
+
+            localStorage.setItem('bycafe_cart', JSON.stringify(cart));
+        }
+
+        function addToCart(name, price, note) {
+            const existing = cart.find(item => item.name === name);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ name, price, qty: 1, note });
+            }
+            ByAudio.pop();
+            renderCart();
+            tampilkanToast(`${name} ditambahkan`, 'sukses');
+        }
+
+        function updateQty(index, delta) {
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) {
+                cart.splice(index, 1);
+            }
+            ByAudio.pop();
+            renderCart();
+        }
+
+        function kosongkanKeranjang() {
+            if (cart.length === 0) return;
+            cart = [];
+            ByAudio.pop();
+            renderCart();
+            tampilkanToast('Pesanan dikosongkan', 'info');
+        }
+
+        function setCategory(cat, btn) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            ByAudio.pop();
+
+            const items = document.querySelectorAll('.pos-card-item');
+            items.forEach(item => {
+                if (cat === 'semua' || item.getAttribute('data-cat') === cat) {
+                    item.style.display = 'flex';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        function filterMenu() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const items = document.querySelectorAll('.pos-card-item');
+            items.forEach(item => {
+                const title = item.querySelector('.pos-card-title').innerText.toLowerCase();
+                if (title.includes(query)) {
+                    item.style.display = 'flex';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        function setMode(mode, btn) {
+            document.querySelectorAll('.mode-chip').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            orderMode = mode;
+            ByAudio.pop();
+            tampilkanToast(`Mode pesanan: ${mode}`, 'info');
+        }
+
+        function bukaModalBayar() {
+            if (cart.length === 0) {
+                tampilkanToast('Pilih menu terlebih dahulu!', 'info');
+                return;
+            }
+
+            let subtotal = cart.reduce((acc, it) => acc + (it.price * it.qty), 0);
+            let pajak = subtotal * 0.1;
+            let total = Math.round(subtotal + pajak);
+
+            // Render Ringkasan Pesanan Rapi di Modal
+            const summaryList = document.getElementById('modalOrderSummaryList');
+            summaryList.innerHTML = '';
+            cart.forEach(item => {
+                const row = document.createElement('div');
+                row.style.display = 'flex';
+                row.style.justifyContent = 'space-between';
+                row.innerHTML = `
+                    <span><strong>${item.qty}x</strong> ${item.name}</span>
+                    <span>Rp${(item.price * item.qty).toLocaleString('id-ID')}</span>
+                `;
+                summaryList.appendChild(row);
+            });
+
+            document.getElementById('modalSubtotalText').innerText = 'Rp ' + subtotal.toLocaleString('id-ID');
+            document.getElementById('modalTaxText').innerText = 'Rp ' + Math.round(pajak).toLocaleString('id-ID');
+            document.getElementById('modalTotalPay').innerText = 'Rp ' + total.toLocaleString('id-ID');
+            document.getElementById('qrisTotalPay').innerText = 'Rp ' + total.toLocaleString('id-ID');
+
+            // Generate Dynamic QRIS Real-time
+            const dynamicQrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=BYCAFE-MALANG%7CTRX-${Date.now()}%7CRp${total}`;
+            const qrImg = document.getElementById('dynamicQrisImg');
+            if (qrImg) {
+                qrImg.src = dynamicQrUrl;
+            }
+
+            // Set default nominal tunai
+            const cashInput = document.getElementById('inputCashReceived');
+            if (cashInput) {
+                cashInput.value = total;
+                hitungKembalian();
+            }
+
+            pilihMetode('Tunai', document.getElementById('tabPayCash'));
+            document.getElementById('paymentModal').classList.add('active');
+            ByAudio.pop();
+        }
+
+        function tutupModalBayar() {
+            document.getElementById('paymentModal').classList.remove('active');
+        }
+
+        function pilihMetode(metode, card) {
+            document.querySelectorAll('.pay-method-card').forEach(c => c.classList.remove('active'));
+            if (card) card.classList.add('active');
+            selectedMethod = metode;
+
+            const viewCash = document.getElementById('methodViewCash');
+            const viewQris = document.getElementById('methodViewQris');
+            const viewDebit = document.getElementById('methodViewDebit');
+            const btnPay = document.getElementById('btnConfirmPay');
+
+            if (metode === 'Tunai') {
+                viewCash.style.display = 'block';
+                viewQris.style.display = 'none';
+                viewDebit.style.display = 'none';
+                hitungKembalian();
+            } else if (metode === 'QRIS') {
+                viewCash.style.display = 'none';
+                viewQris.style.display = 'block';
+                viewDebit.style.display = 'none';
+                btnPay.disabled = false;
+                btnPay.innerText = 'Tandai QRIS Simulasi Selesai ✓';
+            } else if (metode === 'Debit') {
+                viewCash.style.display = 'none';
+                viewQris.style.display = 'none';
+                viewDebit.style.display = 'block';
+                btnPay.disabled = false;
+                btnPay.innerText = 'Tandai Debit Simulasi Selesai ✓';
+            }
+            ByAudio.pop();
+        }
+
+        function setNominalCepat(val) {
+            let subtotal = cart.reduce((acc, it) => acc + (it.price * it.qty), 0);
+            let total = Math.round(subtotal + (subtotal * 0.1));
+            const cashInput = document.getElementById('inputCashReceived');
+
+            if (val === 'pas') {
+                cashInput.value = total;
+            } else {
+                cashInput.value = val;
+            }
+            hitungKembalian();
+        }
+
+        function hitungKembalian() {
+            let subtotal = cart.reduce((acc, it) => acc + (it.price * it.qty), 0);
+            let total = Math.round(subtotal + (subtotal * 0.1));
+            const cashInput = document.getElementById('inputCashReceived');
+            const changeDisplay = document.getElementById('cashChangeDisplay');
+            const changeVal = document.getElementById('cashChangeVal');
+            const btnPay = document.getElementById('btnConfirmPay');
+
+            let cash = parseFloat(cashInput.value) || 0;
+            let diff = cash - total;
+
+            if (diff >= 0) {
+                changeDisplay.style.background = '#eef8f2';
+                changeDisplay.style.color = '#15803d';
+                changeDisplay.firstElementChild.innerText = 'Kembalian:';
+                changeVal.innerText = 'Rp ' + Math.round(diff).toLocaleString('id-ID');
+                btnPay.disabled = false;
+                btnPay.innerText = 'Konfirmasi Pembayaran Tunai Diterima ✓';
+            } else {
+                changeDisplay.style.background = '#fef2f2';
+                changeDisplay.style.color = '#b91c1c';
+                changeDisplay.firstElementChild.innerText = 'Uang Kurang:';
+                changeVal.innerText = '- Rp ' + Math.abs(Math.round(diff)).toLocaleString('id-ID');
+                btnPay.disabled = true;
+                btnPay.innerText = 'Nominal Uang Belum Mencukupi';
+            }
+        }
+
+        // ==========================================
+        // PROSES SELESAIKAN TRANSAKSI & MODAL SUKSES
+        // ==========================================
+        let lastCreatedTrx = null;
+
+        function selesaikanTransaksi() {
+            let subtotal = cart.reduce((acc, it) => acc + (it.price * it.qty), 0);
+            let pajak = subtotal * 0.1;
+            let total = Math.round(subtotal + pajak);
+
+            const trxId = "TRX-" + Math.floor(100000 + Math.random() * 900000);
+            const staffObj = JSON.parse(localStorage.getItem('bycafe_staff') || '{"nama":"Reva"}');
+
+            let cashReceived = total;
+            let cashChange = 0;
+            if (selectedMethod === 'Tunai') {
+                cashReceived = parseFloat(document.getElementById('inputCashReceived').value) || total;
+                cashChange = Math.max(0, cashReceived - total);
+            }
+
+            const transaksiData = {
+                id: trxId,
+                waktu: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }),
+                tanggal: new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' }),
+                timestamp: new Date().toISOString(),
+                kasir: staffObj.nama,
+                items: [...cart],
+                subtotal: subtotal,
+                pajak: Math.round(pajak),
+                total: total,
+                metode: selectedMethod,
+                uangDiterima: cashReceived,
+                kembalian: cashChange,
+                mode: orderMode
+            };
+
+            lastCreatedTrx = transaksiData;
+            localStorage.setItem('bycafe_last_trx', JSON.stringify(transaksiData));
+            
+            let history = JSON.parse(localStorage.getItem('bycafe_history') || '[]');
+            history.unshift(transaksiData);
+            localStorage.setItem('bycafe_history', JSON.stringify(history));
+
+            localStorage.removeItem('bycafe_cart');
+
+            ByAudio.success();
+            tutupModalBayar();
+
+            // Tampilkan Modal Pembayaran Berhasil
+            document.getElementById('succTrxId').innerText = '#' + trxId;
+            document.getElementById('succTime').innerText = `${transaksiData.tanggal} • ${transaksiData.waktu}`;
+            document.getElementById('succMethod').innerText = selectedMethod;
+            document.getElementById('succTotal').innerText = 'Rp ' + total.toLocaleString('id-ID');
+
+            const changeRow = document.getElementById('succChangeRow');
+            if (selectedMethod === 'Tunai' && cashChange > 0) {
+                changeRow.style.display = 'flex';
+                document.getElementById('succChangeVal').innerText = 'Rp ' + Math.round(cashChange).toLocaleString('id-ID');
+            } else {
+                changeRow.style.display = 'none';
+            }
+
+            document.getElementById('successPaymentModal').classList.add('active');
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function cetakStrukSekarang() {
+            window.location.href = 'transaksi.html';
+        }
+
+        function tutupSuccessModal() {
+            document.getElementById('successPaymentModal').classList.remove('active');
+            cart = [];
+            renderCart();
+            tampilkanToast('Siap melayani pesanan berikutnya', 'info');
+        }
+
+        renderCart();
+    </script>
+</body>
+</html>
